@@ -1,8 +1,6 @@
 <div align="center">
 
-<h1>Paper Arena</h1>
-
-<p><strong>L0–L3 Venue-Specialized Peer Review & Anti-Bloat LaTeX (<code>.tex</code>) Workbench for Google Antigravity 2.0</strong></p>
+<img src="docs/images/banner.svg" alt="Paper Arena for Antigravity" width="100%" />
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
@@ -19,8 +17,21 @@
 
 **Paper Arena** is a native **Google Antigravity 2.0 MCP App** (`@modelcontextprotocol/ext-apps`) that turns your agent into a disciplined, venue-aware **"Reviewer #2" & Area Chair**. Instead of dumping 15+ verbose, generic critiques that bloat your manuscript, Paper Arena enforces hard anti-bloat guardrails (`Major ≤ 3`, `Polish ≤ 3`), exact multi-file `.tex` quote anchoring, and a live 4-way triage board (`Edit Body` / `Rebuttal Only` / `Appendix` / `Ignore`) synchronized directly back into your agent's context.
 
+---
+
+## Sidebar Preview
+
 <div align="center">
-  <img src="docs/assets/paper-arena-preview.png" alt="Paper Arena Review Workbench Preview" width="900" />
+
+**Light Mode · ESWA / Elsevier 0-Token Preflight, `\textcolor{blue}` Diff & Balance Meter**
+<img src="docs/images/workbench-eswa-light.png" alt="Paper Arena ESWA Light Workbench" width="820" />
+
+**Light Mode · L1–L2 Grouped Venue Lenses (5 Paradigms × 8 Mainstream Venues)**
+<img src="docs/images/venue-lenses-light.png" alt="Paper Arena Venue Lenses Dropdown" width="820" />
+
+**Dark Mode · IEEE Transactions Clean Mode & Anti-Defensive Writing Guardrail**
+<img src="docs/images/rebuttal-guardrail-dark.png" alt="Paper Arena Dark Anti-Defensive Guardrail" width="820" />
+
 </div>
 
 ---

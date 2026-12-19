@@ -1,8 +1,6 @@
 <div align="center">
 
-<h1>Paper Arena</h1>
-
-<p><strong>面向 Google Antigravity 2.0 的 L0–L3 分级防膨胀科研审稿与 LaTeX (<code>.tex</code>) 返修攻防台</strong></p>
+<img src="docs/images/banner.svg" alt="Paper Arena for Antigravity" width="100%" />
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
@@ -19,9 +17,24 @@
 
 Antigravity 2.0 原生 **MCP App** 插件：科研论文 **“审稿人 #2 攻防台”**。内置面向开源社区的 **`L0 → L1 → L2 → L3` 四层分级审稿规则体系**（覆盖 5 大学科范式、8 大主流期刊/会议透镜），深度特化 **ESWA 等 Elsevier 系期刊**与 **LaTeX (`.tex`) 多文件工程**，内置五重防膨胀护栏与三重实时上下文闭环。
 
+---
+
+## 侧边栏实景预览
+
 <div align="center">
-  <img src="docs/assets/paper-arena-preview.png" alt="Paper Arena 审稿完成效果图" width="900" />
+
+**亮色模式 · ESWA / Elsevier 0-Token 预检、`\textcolor{blue}` 标蓝等量替换与膨胀均衡仪**
+<img src="docs/images/workbench-eswa-light.png" alt="Paper Arena ESWA 亮色工作台" width="820" />
+
+**亮色模式 · L1–L2 五大学科分类 × 8 大主流期刊透镜选择器**
+<img src="docs/images/venue-lenses-light.png" alt="Paper Arena 期刊透镜分组菜单" width="820" />
+
+**暗色模式 · IEEE Transactions 纯净模式与反防御性写作黄灯护栏**
+<img src="docs/images/rebuttal-guardrail-dark.png" alt="Paper Arena 暗色反防御护栏与 Rebuttal 拍板" width="820" />
+
 </div>
+
+---
 
 ## 为什么做这个插件？
 

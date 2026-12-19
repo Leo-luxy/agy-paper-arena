@@ -165,6 +165,10 @@ let manualPathDraft = '';
 let reviewerDraft = '';
 let isWide = false;
 let busy = false;
+let awaitingAgent = false;
+let activeConvId = '';
+let reviewPollTimer: number | null = null;
+let reviewPollStartedAt = 0;
 let contextSynced = false;
 let notice = '';
 let errorMsg = '';
@@ -268,8 +272,51 @@ function syncDecisionContextToHost(nextSnap: ArenaSnapshot): void {
   }
 }
 
+function stopReviewPolling(): void {
+  if (reviewPollTimer !== null) {
+    window.clearInterval(reviewPollTimer);
+    reviewPollTimer = null;
+  }
+  awaitingAgent = false;
+}
+
+function startReviewPolling(baselineUpdatedAt: string): void {
+  stopReviewPolling();
+  awaitingAgent = true;
+  reviewPollStartedAt = Date.now();
+  const maxDurationMs = 6 * 60 * 1000;
+  reviewPollTimer = window.setInterval(async () => {
+    if (Date.now() - reviewPollStartedAt > maxDurationMs) {
+      stopReviewPolling();
+      render();
+      return;
+    }
+    try {
+      const res = await app.callServerTool({
+        name: 'app_get_state',
+        arguments: activeConvId ? { conversationId: activeConvId } : {},
+      });
+      const next = res?.structuredContent as ArenaSnapshot | undefined;
+      if (!next?.session) return;
+      const changed = next.session.updatedAt && next.session.updatedAt !== baselineUpdatedAt;
+      const hasResult =
+        next.session.majorItems.length + next.session.polishItems.length > 0 || Boolean(next.session.summary?.trim());
+      if (changed && hasResult) {
+        stopReviewPolling();
+        notice = '审稿完成！已自动同步最新审稿决策卡，请逐卡拍板（快捷键 1–4）。';
+        applySnap(next);
+      }
+    } catch {
+      // 轮询期间静默重试
+    }
+  }, 2000);
+}
+
 function applySnap(next: ArenaSnapshot | undefined): void {
   if (!next || !next.session) return;
+  if (!activeConvId && next.session.conversationId) {
+    activeConvId = next.session.conversationId;
+  }
   snap = next;
   reviewerDraft = next.session.reviewerInput || reviewerDraft;
   const cards = getAllCards();
@@ -283,7 +330,11 @@ function applySnap(next: ArenaSnapshot | undefined): void {
 
 async function callAppTool(name: string, args: Record<string, unknown> = {}): Promise<any> {
   try {
-    const res = await app.callServerTool({ name, arguments: args });
+    const mergedArgs =
+      activeConvId && !args.conversationId && name !== 'app_bind_session'
+        ? { ...args, conversationId: activeConvId }
+        : args;
+    const res = await app.callServerTool({ name, arguments: mergedArgs });
     if (res?.isError) {
       errorMsg = res.content?.[0]?.text || '调用失败';
       render();
@@ -323,6 +374,26 @@ async function triggerAgentAction(action: 'review_now' | 'apply_diff' | 'export_
     render();
     return;
   }
+
+  // 自动采集打开中的抽屉输入，避免用户未点“暂存/保存”直接开审丢失内容
+  const revInputEl = document.querySelector('#pa-reviewer-text') as HTMLTextAreaElement | null;
+  let pendingReviewerInput: string | undefined;
+  if (revInputEl) {
+    reviewerDraft = revInputEl.value;
+    pendingReviewerInput = reviewerDraft;
+    showReviewerDrawer = false;
+  }
+  const thesisClaimEl = document.querySelector('#pa-thesis-claim') as HTMLInputElement | null;
+  let pendingCoreThesis: { claim: string; primaryMetric: string; nonGoals: string } | undefined;
+  if (thesisClaimEl) {
+    pendingCoreThesis = {
+      claim: thesisClaimEl.value.trim(),
+      primaryMetric: (document.querySelector('#pa-thesis-metric') as HTMLInputElement | null)?.value.trim() || '',
+      nonGoals: (document.querySelector('#pa-thesis-nongoal') as HTMLInputElement | null)?.value.trim() || '',
+    };
+    showThesisEditor = false;
+  }
+
   busy = true;
   errorMsg = '';
   notice = '';
@@ -332,34 +403,124 @@ async function triggerAgentAction(action: 'review_now' | 'apply_diff' | 'export_
     const payload = await callAppTool('app_build_action_payload', {
       action,
       customVenueName: customVenueDraft.trim() || undefined,
+      reviewerInput: pendingReviewerInput,
+      coreThesis: pendingCoreThesis,
+      conversationId: activeConvId || undefined,
     });
     if (!payload) return;
-    const caps = app.getHostCapabilities();
-    if (caps?.updateModelContext && payload.contextBody) {
-      await app.updateModelContext({
-        content: [
-          {
-            type: 'text',
-            text: payload.contextBody,
-            _meta: { 'com.google.antigravity/ui': { label: payload.contextLabel || 'Paper Arena' } },
-          },
-        ],
-      });
-      contextSynced = true;
+
+    const standalonePrompt = String(payload.standalonePrompt || [payload.prompt, payload.contextBody].filter(Boolean).join('\n\n'));
+    let dispatched = false;
+    let spawnedNewConv = false;
+
+    // 1. 尝试先附着上下文（失败不阻断一键发送）
+    let contextAttached = false;
+    if (payload.contextBody) {
+      try {
+        await app.updateModelContext({
+          content: [
+            {
+              type: 'text',
+              text: payload.contextBody,
+              _meta: { 'com.google.antigravity/ui': { label: payload.contextLabel || 'Paper Arena' } },
+            },
+          ],
+        });
+        contextSynced = true;
+        contextAttached = true;
+      } catch {
+        // 降级为自包含 prompt
+      }
     }
-    if (caps?.message && payload.prompt) {
-      await app.sendMessage({ role: 'user', content: [{ type: 'text', text: payload.prompt }] });
-      notice =
-        action === 'apply_diff'
-          ? '已发送最小改稿指令，请在主编辑器逐处确认原生红绿 Diff。'
-          : action === 'export_rebuttal'
-            ? '已请求生成可批注 Artifact。'
-            : action === 'check_citations'
-              ? '已请求官方引文核查工具顺带核验。'
-              : '已启动四层防膨胀审稿，请稍候决策卡上屏。';
+
+    // 第 1 级：直接向当前所属对话发送消息（不以 caps?.message 前置死锁）
+    try {
+      const res: any = await app.sendMessage({
+        role: 'user',
+        content: [{ type: 'text', text: contextAttached ? payload.prompt : standalonePrompt }],
+      });
+      if (!res?.isError) {
+        dispatched = true;
+      }
+    } catch {
+      // 自动转入第 2 级
+    }
+
+    // 第 2 级：自动在当前项目拉起新对话（target: "new"）并绑定上下文
+    if (!dispatched) {
+      try {
+        const resNew: any = await app.sendMessage({
+          role: 'user',
+          content: [{ type: 'text', text: standalonePrompt }],
+          _meta: { 'com.google.antigravity/message': { target: 'new' } },
+        } as any);
+        if (!resNew?.isError) {
+          dispatched = true;
+          spawnedNewConv = true;
+          const spawnedId = String(resNew?._meta?.['com.google.antigravity/message']?.conversationId || '').trim();
+          if (spawnedId && spawnedId !== activeConvId) {
+            const fromId = activeConvId || payload.sessionId || 'workspace_draft';
+            activeConvId = spawnedId;
+            await callAppTool('app_bind_session', {
+              fromConversationId: fromId,
+              toConversationId: spawnedId,
+            });
+          }
+        }
+      } catch {
+        // 自动转入第 3 级
+      }
+    }
+
+    // 第 3 级：服务端 0-Token 直出导出 或 ConversationService 直派兜底
+    if (!dispatched) {
+      if (action === 'export_rebuttal') {
+        const exp = await callAppTool('app_direct_export', { conversationId: activeConvId || payload.sessionId });
+        if (exp?.writtenPath) {
+          void openFilePreview(exp.writtenPath);
+          notice = `已一键导出至 ${exp.writtenPath}`;
+          return;
+        }
+      } else {
+        const srv = await callAppTool('app_try_server_dispatch', {
+          prompt: standalonePrompt,
+          title: 'Paper Arena 自动审稿',
+          conversationId: activeConvId || payload.sessionId,
+        });
+        if (srv?.dispatched) {
+          dispatched = true;
+          spawnedNewConv = true;
+          if (srv.conversationId) {
+            activeConvId = srv.conversationId;
+          }
+        }
+      }
+    }
+
+    if (dispatched) {
+      if (action === 'review_now') {
+        startReviewPolling(String(payload.baselineUpdatedAt || snap?.session?.updatedAt || ''));
+        notice = spawnedNewConv
+          ? '已自动在当前项目新建对话启动四层防膨胀审稿，完成后决策卡将自动上屏。'
+          : '已一键启动四层防膨胀审稿，完成后决策卡将自动上屏。';
+      } else if (action === 'apply_diff') {
+        notice = spawnedNewConv
+          ? '已自动新建对话发送最小改稿指令，请在编辑器确认原生红绿 Diff。'
+          : '已发送最小改稿指令，请在主编辑器逐处确认原生红绿 Diff。';
+      } else if (action === 'export_rebuttal') {
+        notice = spawnedNewConv ? '已自动新建对话生成可批注 Artifact。' : '已请求生成可批注 Artifact。';
+      } else {
+        notice = spawnedNewConv ? '已自动新建对话启动官方引文核查。' : '已请求官方引文核查工具顺带核验。';
+      }
     } else {
-      fallbackPrompt = `${payload.prompt}\n\n${payload.contextBody}`;
-      notice = '当前视图无对话权限，请复制下方指令或导出内容。';
+      // 仅当三级通道全部不可用（例如脱离项目的孤立全局视图）才兜底并自动复制
+      try {
+        await navigator.clipboard?.writeText(standalonePrompt);
+      } catch {
+        // 静默容错
+      }
+      fallbackPrompt = standalonePrompt;
+      notice = '当前标签页未关联项目对话（指令已自动复制）：请在任意对话或新建对话右侧点「+ → Paper Arena」即可一键自动执行。';
     }
   } finally {
     busy = false;
@@ -499,7 +660,6 @@ function render(): void {
   const checks = snap.venueChecks || [];
   const categories = snap.categories || [];
   const activeCard = getSelectedCard();
-  const hasMessageCap = Boolean(app.getHostCapabilities()?.message) || Boolean((window as any).__PAPER_ARENA_PREVIEW_SNAP__);
 
   const cap = Math.max(20, b.maxNetWords || 80);
   const gaugePct = b.total === 0 ? 0 : b.netDeltaWords <= 0 ? 10 : Math.min(100, Math.round((b.netDeltaWords / cap) * 100));
@@ -541,7 +701,7 @@ function render(): void {
       : '';
 
   root.innerHTML = `
-    <header class="pa-hero ${busy ? 'is-working' : ''}">
+    <header class="pa-hero ${busy || awaitingAgent ? 'is-working' : ''}">
       <div class="pa-row-between">
         <div class="pa-brand">
           <div class="pa-brand-icon">${ICON.brand}</div>
@@ -595,7 +755,7 @@ function render(): void {
                 <button class="pa-btn pa-btn-ghost pa-btn-sm" data-action="reload-file" title="0-Token 重新读取磁盘最新保存的 .tex 文件，刷新字数与预检指标">${ICON.refresh} 重读</button>
                 <button class="pa-btn pa-btn-ghost pa-btn-sm" data-action="pick-file">${ICON.folder} 换稿</button>
                 <button class="pa-btn pa-btn-ghost pa-btn-sm" data-action="toggle-reviewer">${ICON.inbox} 贴审稿信</button>
-                ${hasMessageCap ? `<button class="pa-btn pa-btn-ghost pa-btn-sm" data-action="action-cite" title="联动官方 citation-checker 核查引文真伪">${ICON.cite} 引文核查</button>` : ''}
+                <button class="pa-btn pa-btn-ghost pa-btn-sm" data-action="action-cite" title="联动官方 citation-checker 核查引文真伪">${ICON.cite} 引文核查</button>
               </div>
             </div>`
           : ''

@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -9,9 +9,11 @@ import {
   ArenaStateStore,
   buildLiveContextSummary,
   computeBalanceMeter,
+  isUuidConversationId,
   resolveBrainDir,
   resolveDataDir,
   resolveRootConversationId,
+  sanitizeSessionId,
 } from './state.mjs';
 import {
   countProseWords,
@@ -39,12 +41,41 @@ function getAppHtmlPath() {
 }
 
 function pickConvId(args, extra) {
-  const candidate =
+  const candidate = String(
     args?.conversationId ||
-    extra?._meta?.['antigravity.google/conversation_id'] ||
-    process.env.PAPER_ARENA_CONVERSATION_ID ||
-    '';
-  return resolveRootConversationId(candidate, resolveBrainDir());
+      extra?._meta?.['antigravity.google/conversation_id'] ||
+      process.env.PAPER_ARENA_CONVERSATION_ID ||
+      ''
+  ).trim();
+  if (!candidate) return 'workspace_draft';
+  if (isUuidConversationId(candidate)) {
+    return resolveRootConversationId(candidate, resolveBrainDir());
+  }
+  return sanitizeSessionId(candidate);
+}
+
+/**
+ * 若新拉起会话尚未同步手稿上下文，但 workspace_draft 中已加载有效手稿，自动继承防止竞态。
+ */
+function hydrateFromDraftIfNeeded(store, session, convId) {
+  if (convId === 'workspace_draft' || session.manuscriptPath?.trim()) return session;
+  const draftPath = store.getSessionPath('workspace_draft');
+  if (!existsSync(draftPath)) return session;
+  const draft = store.loadSession('workspace_draft');
+  if (!draft.manuscriptPath?.trim()) return session;
+  const merged = {
+    ...draft,
+    conversationId: convId,
+    coreThesis: { ...(draft.coreThesis || { claim: '', primaryMetric: '', nonGoals: '' }) },
+    sections: Array.isArray(draft.sections) ? [...draft.sections] : [],
+    majorItems: Array.isArray(draft.majorItems) ? draft.majorItems.map((c) => ({ ...c })) : [],
+    polishItems: Array.isArray(draft.polishItems) ? draft.polishItems.map((c) => ({ ...c })) : [],
+    nitpicks: Array.isArray(draft.nitpicks) ? draft.nitpicks.map((n) => ({ ...n })) : [],
+    preflight: draft.preflight ? { ...draft.preflight } : null,
+    readingHighlights: draft.readingHighlights ? { ...draft.readingHighlights } : null,
+  };
+  store.saveSession(merged);
+  return merged;
 }
 
 function summarizeArena(snap) {
@@ -438,7 +469,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
     },
     async (args, extra) => {
       const convId = pickConvId(args, extra);
-      const session = store.loadSession(convId);
+      const session = hydrateFromDraftIfNeeded(store, store.loadSession(convId), convId);
 
       if (args.mode) session.mode = args.mode;
       if (args.revisionStyle) session.revisionStyle = args.revisionStyle;
@@ -528,7 +559,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
     },
     async (args, extra) => {
       const convId = pickConvId(args, extra);
-      const session = store.loadSession(convId);
+      const session = hydrateFromDraftIfNeeded(store, store.loadSession(convId), convId);
       const venue = getVenueById(dataDir, session.venueId);
 
       let manuscript = null;
@@ -882,6 +913,14 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
       inputSchema: {
         action: z.enum(['review_now', 'apply_diff', 'export_rebuttal', 'check_citations']),
         customVenueName: z.string().max(120).optional(),
+        reviewerInput: z.string().max(40000).optional(),
+        coreThesis: z
+          .object({
+            claim: z.string().max(260),
+            primaryMetric: z.string().max(180).default(''),
+            nonGoals: z.string().max(240).default(''),
+          })
+          .optional(),
         conversationId: z.string().optional(),
       },
       _meta: { ui: { visibility: ['app'] } },
@@ -889,6 +928,23 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
     async (args, extra) => {
       const convId = pickConvId(args, extra);
       const session = store.loadSession(convId);
+      let dirty = false;
+      if (typeof args.reviewerInput === 'string' && args.reviewerInput !== session.reviewerInput) {
+        session.reviewerInput = args.reviewerInput;
+        dirty = true;
+      }
+      if (args.coreThesis) {
+        session.coreThesis = {
+          claim: args.coreThesis.claim.trim(),
+          primaryMetric: (args.coreThesis.primaryMetric || '').trim(),
+          nonGoals: (args.coreThesis.nonGoals || '').trim(),
+        };
+        dirty = true;
+      }
+      if (dirty) {
+        store.saveSession(session);
+      }
+
       const venue = getVenueById(dataDir, session.venueId);
       const balance = computeBalanceMeter(session, venue);
 
@@ -988,10 +1044,159 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         contextBody = `目标手稿：${session.manuscriptPath || '未指定'}\n注意：请保持 Paper Arena 状态不变，直接调用官方引文核查流程。`;
       }
 
+      const anchorNote = session.manuscriptPath
+        ? `请针对手稿 \`${session.manuscriptPath}\` 执行，并在调用 arena_open / arena_lock_context / arena_publish_review / arena_export_artifact 时传入 conversationId="${convId}"。`
+        : '';
+      const standalonePrompt = [prompt, anchorNote, contextBody].filter(Boolean).join('\n\n');
+
       return {
         content: [{ type: 'text', text: 'ok' }],
-        structuredContent: { prompt, contextLabel, contextBody, markdown },
+        structuredContent: {
+          prompt,
+          standalonePrompt,
+          contextLabel,
+          contextBody,
+          markdown,
+          sessionId: convId,
+          baselineUpdatedAt: session.updatedAt,
+        },
       };
+    }
+  );
+
+  server.registerTool(
+    'app_bind_session',
+    {
+      title: '绑定 Paper Arena 草稿上下文至新会话',
+      inputSchema: {
+        fromConversationId: z.string().min(1),
+        toConversationId: z.string().min(1),
+      },
+      _meta: { ui: { visibility: ['app'] } },
+    },
+    async (args) => {
+      const snap = store.bindSession(args.fromConversationId, args.toConversationId);
+      return { content: [{ type: 'text', text: 'ok' }], structuredContent: snap };
+    }
+  );
+
+  server.registerTool(
+    'app_direct_export',
+    {
+      title: '0-Token 直接落盘导出 Rebuttal 矩阵或精读大纲',
+      inputSchema: {
+        conversationId: z.string().optional(),
+      },
+      _meta: { ui: { visibility: ['app'] } },
+    },
+    async (args = {}, extra) => {
+      const convId = pickConvId(args, extra);
+      const session = store.loadSession(convId);
+      const venue = getVenueById(dataDir, session.venueId);
+      const balance = computeBalanceMeter(session, venue);
+      const markdown =
+        session.mode === 'reading'
+          ? buildReadingOutlineMarkdown(session, venue)
+          : buildRebuttalMarkdown(session, venue, balance);
+
+      const suffix = session.mode === 'reading' ? '_reading_outline.md' : '_rebuttal_matrix.md';
+      const stem = session.manuscriptPath
+        ? basename(session.manuscriptPath, extname(session.manuscriptPath)).replace(/[^\w\u4e00-\u9fa5.-]/g, '_')
+        : `paper_arena_${sanitizeSessionId(convId)}`;
+      let writtenPath = '';
+      if (session.manuscriptPath && existsSync(dirname(session.manuscriptPath))) {
+        const candidate = join(dirname(session.manuscriptPath), `${stem}${suffix}`);
+        try {
+          writeFileSync(candidate, markdown, 'utf-8');
+          writtenPath = candidate;
+        } catch {
+          // 回退至 plugin data exports 目录
+        }
+      }
+      if (!writtenPath) {
+        const exportsDir = join(dataDir, 'exports');
+        mkdirSync(exportsDir, { recursive: true });
+        writtenPath = join(exportsDir, `${stem}${suffix}`);
+        writeFileSync(writtenPath, markdown, 'utf-8');
+      }
+
+      session.lastExportPath = writtenPath;
+      store.saveSession(session);
+      return {
+        content: [{ type: 'text', text: `已导出至 ${writtenPath}` }],
+        structuredContent: {
+          ...store.getSnapshot(convId),
+          writtenPath,
+          exportedMarkdown: markdown,
+        },
+      };
+    }
+  );
+
+  server.registerTool(
+    'app_try_server_dispatch',
+    {
+      title: '服务端直派新会话执行审稿（仅限已注入 LS 环境变量时）',
+      inputSchema: {
+        prompt: z.string().min(1),
+        title: z.string().max(120).optional(),
+        conversationId: z.string().optional(),
+      },
+      _meta: { ui: { visibility: ['app'] } },
+    },
+    async (args, extra) => {
+      const lsAddr = String(process.env.ANTIGRAVITY_LS_ADDRESS || '').trim();
+      const csrf = String(process.env.ANTIGRAVITY_CSRF_TOKEN || '').trim();
+      if (!lsAddr || !csrf) {
+        return {
+          content: [{ type: 'text', text: 'unavailable' }],
+          structuredContent: { dispatched: false },
+        };
+      }
+      const fromConvId = pickConvId(args, extra);
+      try {
+        const base = /^https?:\/\//i.test(lsAddr) ? lsAddr.replace(/\/+$/, '') : `http://${lsAddr}`;
+        const body = {
+          title: args.title || 'Paper Arena 自动审稿',
+          prompt: [{ text: args.prompt }],
+        };
+        if (process.env.ANTIGRAVITY_PROJECT_ID) {
+          body.projectId = process.env.ANTIGRAVITY_PROJECT_ID;
+        }
+        const res = await fetch(`${base}/product.v1.ConversationService/CreateConversation`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Connect-Protocol-Version': '1',
+            'x-antigravity-csrf-token': csrf,
+          },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          return {
+            content: [{ type: 'text', text: 'dispatch_failed' }],
+            structuredContent: { dispatched: false, status: res.status },
+          };
+        }
+        const json = await res.json();
+        const newId = String(json?.conversation?.id || '').trim();
+        if (!newId) {
+          return {
+            content: [{ type: 'text', text: 'missing_id' }],
+            structuredContent: { dispatched: false },
+          };
+        }
+        const snapshot = store.bindSession(fromConvId, newId);
+        return {
+          content: [{ type: 'text', text: `dispatched:${newId}` }],
+          structuredContent: { dispatched: true, conversationId: newId, snapshot },
+        };
+      } catch {
+        return {
+          content: [{ type: 'text', text: 'dispatch_error' }],
+          structuredContent: { dispatched: false },
+        };
+      }
     }
   );
 

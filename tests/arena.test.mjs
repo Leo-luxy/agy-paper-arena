@@ -196,6 +196,10 @@ The proposed method resolves the latency bottleneck effectively.
     assert.ok(!/<select\b/i.test(html), 'must not use ugly native <select>');
     assert.ok(!/\.slice\(0,\s*22\)/.test(html), 'must not truncate venue names mid-parenthesis');
     assert.ok(!/https?:\/\/(?:cdn\.|cdnjs|unpkg|fonts\.googleapis)/i.test(html));
+    assert.ok(html.includes('com.google.antigravity/message'), 'must support target:new 1-click dispatch');
+    assert.ok(html.includes('app_bind_session'), 'must bind draft session to spawned conversation');
+    assert.ok(html.includes('app_direct_export'), 'must support 0-token direct export fallback');
+    assert.ok(!html.includes('if (caps?.message && payload.prompt)'), 'must not pre-gate sendMessage on caps.message');
 
     // 0. 未加载论文前禁止发起审稿 / 引文核查
     const noFileReview = await client.callTool({
@@ -322,6 +326,119 @@ The proposed method resolves the latency bottleneck effectively.
     assert.ok(reReviewRes.structuredContent.contextBody.includes('已锁定免改边界项'));
     const reloadedState = await client.callTool({ name: 'app_get_state', arguments: {} });
     assert.notEqual(reloadedState.structuredContent.session.manuscriptTotalWords, oldWords);
+  } finally {
+    await client.close();
+    rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('workspace_draft isolation, app_bind_session, standalonePrompt & app_direct_export', async () => {
+  const workDir = mkdtempSync(join(tmpdir(), 'pa-draft-'));
+  const dataDir = join(workDir, 'data');
+  const fakeBrain = join(workDir, 'brain');
+  const otherConv = '99999999-9999-4999-8999-999999999999';
+  const spawnedConv = '33333333-3333-4333-8333-333333333333';
+  const otherLogs = join(fakeBrain, otherConv, '.system_generated', 'logs');
+  mkdirSync(otherLogs, { recursive: true });
+  writeFileSync(join(otherLogs, 'transcript.jsonl'), JSON.stringify({ step_index: 0, type: 'USER_INPUT', content: 'unrelated' }) + '\n');
+
+  const texPath = join(workDir, 'paper.tex');
+  writeFileSync(
+    texPath,
+    `\\documentclass{article}
+\\begin{document}
+\\begin{abstract}We study compact fault detection with sub-millisecond latency.\\end{abstract}
+\\section{Experiments}
+We report 92.1\\% accuracy on a single run.
+\\end{document}
+`
+  );
+
+  const envWithoutConv = { ...process.env, PAPER_ARENA_BRAIN_DIR: fakeBrain };
+  delete envWithoutConv.PAPER_ARENA_CONVERSATION_ID;
+  delete envWithoutConv.ANTIGRAVITY_LS_ADDRESS;
+  delete envWithoutConv.ANTIGRAVITY_CSRF_TOKEN;
+  delete envWithoutConv.ANTIGRAVITY_PROJECT_ID;
+
+  const transport = new StdioClientTransport({
+    command: 'node',
+    args: [join(ROOT, 'dist', 'server.cjs'), `--data-dir=${dataDir}`],
+    env: envWithoutConv,
+  });
+  const client = new Client({ name: 'test-draft', version: '1.0.0' }, { capabilities: {} });
+
+  try {
+    await client.connect(transport);
+
+    // 1. 无 conversationId 时必须隔离为 workspace_draft，严禁串台到 otherConv
+    const initState = await client.callTool({ name: 'app_get_state', arguments: {} });
+    assert.equal(initState.structuredContent.session.conversationId, 'workspace_draft');
+    assert.notEqual(initState.structuredContent.session.conversationId, otherConv);
+
+    // 2. 在 workspace_draft 加载手稿并直接携带抽屉草稿调用 app_build_action_payload
+    const loadRes = await client.callTool({ name: 'app_load_manuscript', arguments: { filePath: texPath } });
+    assert.ok(!loadRes.isError);
+    assert.equal(loadRes.structuredContent.session.conversationId, 'workspace_draft');
+
+    const payloadRes = await client.callTool({
+      name: 'app_build_action_payload',
+      arguments: {
+        action: 'review_now',
+        reviewerInput: 'Reviewer #1: Please clarify multi-seed variance.',
+        coreThesis: { claim: 'Sub-millisecond fault detection', primaryMetric: 'Latency & F1', nonGoals: 'Offline SOTA' },
+      },
+    });
+    assert.ok(!payloadRes.isError);
+    assert.equal(payloadRes.structuredContent.sessionId, 'workspace_draft');
+    assert.ok(payloadRes.structuredContent.baselineUpdatedAt);
+    assert.ok(payloadRes.structuredContent.standalonePrompt.includes('Reviewer #1: Please clarify multi-seed variance.'));
+    assert.ok(payloadRes.structuredContent.standalonePrompt.includes('conversationId="workspace_draft"'));
+
+    // 3. 绑定至自动新建的 spawnedConv 后发布审稿卡，前端按 spawnedConv 轮询可立即拿到卡片
+    const bindRes = await client.callTool({
+      name: 'app_bind_session',
+      arguments: { fromConversationId: 'workspace_draft', toConversationId: spawnedConv },
+    });
+    assert.ok(!bindRes.isError);
+    assert.equal(bindRes.structuredContent.session.conversationId, spawnedConv);
+    assert.equal(bindRes.structuredContent.session.manuscriptPath, texPath);
+    assert.equal(bindRes.structuredContent.session.reviewerInput, 'Reviewer #1: Please clarify multi-seed variance.');
+
+    const pubRes = await client.callTool({
+      name: 'arena_publish_review',
+      arguments: {
+        conversationId: spawnedConv,
+        summary: 'Draft bound and reviewed.',
+        majorItems: [
+          {
+            title: '补充多随机种子方差',
+            critique: '单次跑分缺乏稳健性。',
+            verbatimQuote: 'We report 92.1\\% accuracy on a single run.',
+            proposedRewrite: 'We report 92.1\\% $\\pm$ 0.4\\% accuracy over 5 seeds.',
+          },
+        ],
+        polishItems: [],
+      },
+    });
+    assert.ok(!pubRes.isError);
+
+    const polled = await client.callTool({ name: 'app_get_state', arguments: { conversationId: spawnedConv } });
+    assert.equal(polled.structuredContent.session.majorItems.length, 1);
+
+    // 4. 0-Token 直接落盘导出 Rebuttal 矩阵
+    const expRes = await client.callTool({ name: 'app_direct_export', arguments: { conversationId: spawnedConv } });
+    assert.ok(!expRes.isError);
+    assert.ok(expRes.structuredContent.writtenPath.endsWith('paper_rebuttal_matrix.md'));
+    const exportedText = readFileSync(expRes.structuredContent.writtenPath, 'utf-8');
+    assert.ok(exportedText.includes('补充多随机种子方差'));
+
+    // 5. 未注入 LS 环境变量时 app_try_server_dispatch 安全返回 dispatched:false
+    const srvRes = await client.callTool({
+      name: 'app_try_server_dispatch',
+      arguments: { prompt: 'hello', conversationId: spawnedConv },
+    });
+    assert.ok(!srvRes.isError);
+    assert.equal(srvRes.structuredContent.dispatched, false);
   } finally {
     await client.close();
     rmSync(workDir, { recursive: true, force: true });

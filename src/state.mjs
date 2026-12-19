@@ -13,6 +13,15 @@ import { buildVenuePreflightChecks } from './tex_analyzer.mjs';
 const CONV_ID_RE = /^[0-9a-fA-F-]{8,64}$/;
 const SENDER_RE = /sender=([0-9a-fA-F-]{8,64})/;
 
+export function isUuidConversationId(raw) {
+  return CONV_ID_RE.test(String(raw || '').trim());
+}
+
+export function sanitizeSessionId(raw) {
+  const cleaned = String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64);
+  return cleaned || 'workspace_draft';
+}
+
 export function resolveDataDir(argv = process.argv) {
   for (const arg of argv) {
     if (arg.startsWith('--data-dir=')) {
@@ -265,6 +274,31 @@ export class ArenaStateStore {
     session.updatedAt = new Date().toISOString();
     atomicWriteJson(this.getSessionPath(session.conversationId), session);
     return session;
+  }
+
+  /**
+   * 将草稿或来源会话的已加载手稿、期刊透镜、立意与已有卡片完整绑定至新会话 ID。
+   */
+  bindSession(fromConvId, toConvId) {
+    const srcId = sanitizeSessionId(fromConvId || 'workspace_draft');
+    const dstId = sanitizeSessionId(toConvId || '');
+    if (!dstId || dstId === srcId) {
+      return this.getSnapshot(dstId || srcId);
+    }
+    const src = this.loadSession(srcId);
+    const cloned = {
+      ...src,
+      conversationId: dstId,
+      coreThesis: { ...(src.coreThesis || { claim: '', primaryMetric: '', nonGoals: '' }) },
+      sections: Array.isArray(src.sections) ? [...src.sections] : [],
+      majorItems: Array.isArray(src.majorItems) ? src.majorItems.map((c) => ({ ...c })) : [],
+      polishItems: Array.isArray(src.polishItems) ? src.polishItems.map((c) => ({ ...c })) : [],
+      nitpicks: Array.isArray(src.nitpicks) ? src.nitpicks.map((n) => ({ ...n })) : [],
+      preflight: src.preflight ? { ...src.preflight } : null,
+      readingHighlights: src.readingHighlights ? { ...src.readingHighlights } : null,
+    };
+    this.saveSession(cloned);
+    return this.getSnapshot(dstId);
   }
 
   getSnapshot(convId) {

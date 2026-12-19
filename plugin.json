@@ -1,0 +1,21 @@
+{
+  "name": "paper-arena",
+  "displayName": "Paper Arena",
+  "version": "1.0.0",
+  "description": "科研论文“审稿人 #2 攻防台”：深度特化 ESWA 等 Elsevier 期刊与 .tex 多文件手稿，内置五重防膨胀护栏（Major≤3 / Polish≤3、主线锁、净字数实算、防御性补丁拦截、快报加一删一对冲），一键产出原生 Diff 与 Rebuttal 矩阵。",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Leo-luxy",
+    "url": "https://github.com/Leo-luxy"
+  },
+  "homepage": "https://github.com/Leo-luxy/agy-paper-arena",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leo-luxy/agy-paper-arena"
+  },
+  "suggestedPrompts": [
+    "打开 Paper Arena，按 ESWA/Elsevier 期刊标准审稿我的 LaTeX 手稿",
+    "把这封真实审稿人意见粘贴进 Paper Arena，帮我做防膨胀分流并生成 Rebuttal 矩阵",
+    "用 Paper Arena 的外刊精读模式拆解这篇论文的隐藏假设和组会提问弹药"
+  ]
+}

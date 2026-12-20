@@ -20,10 +20,12 @@ description: >-
    - 每条卡片必须复制手稿中 **100% 精确存在** 的 `verbatimQuote`；
    - 若提出 `proposedRewrite`，严禁向 **Abstract / Intro 开场 / Conclusion** 塞免责声明补丁，禁止使用“遗憾的是/效果有限/unfortunately our method...”等自我削弱词；
    - 严苛限页期刊（或需补充实验参数）务必配对同章节冗余过程句作为 `trimCandidate` 对冲净字数。
-4. **发布上屏、实时上下文回读与精准落地**：
+4. **发布上屏、按需同步与精准落地**：
+   - **默认口吻为「投稿前自查修改」**：若用户未粘贴真实审稿信，`summary`、`critique` 直接面向作者本人指出问题与改法；`rebuttalDraft` 填写「若保留原文时的理由或备忘说明」，严禁套用“感谢审稿人 / Thank you for the reviewer's comment”回复模板。仅在用户主动粘贴真实审稿信（`reviewerInput` 非空）时切入 Rebuttal 回复口吻。
    - 调用 `arena_publish_review` 上屏；若服务端因超限、未命中原文锚点而拒绝，按报错精准修正后重试。
-   - 用户在面板点击 `1–4` 拍板后，决策会通过 `updateModelContext` **自动实时同步到当前会话上下文**；用户也可以随时直接说“按我选好的改”。
-   - 仅对拍板为 `edit_body` 的条目调用 `edit_file` 弹出原生红绿 Diff（若 `revisionStyle="elsevier_blue"` 则用 `\textcolor{blue}{...}` 标蓝），并按需调用 `arena_export_artifact` 导出 Rebuttal 矩阵或组会大纲。
+   - **发布后主动推流刷新**：`arena_publish_review` 成功后顺手再调用一次 `arena_open`（传入同一 `conversationId`），与前端常驻 2 秒实时同步形成双保险，确保用户无需关掉重开右侧面板即可立刻看到最新结果。
+   - 新发布的条目默认处于 `待确认` 状态（虚线建议框），**仅在用户明确点击 `1–4`、`采纳全部建议` 或勾选冗余删减后**，决策才会通过 `updateModelContext` 同步至当前会话上下文。
+   - 仅对确认为 `edit_body`（`修改正文` / `改正文`）的条目调用 `edit_file` 弹出原生红绿 Diff（若 `revisionStyle="elsevier_blue"` 则用 `\textcolor{blue}{...}` 标蓝），并按需调用 `arena_export_artifact` 导出自查修改清单、Rebuttal 矩阵或组会大纲。
 5. **改后再次审稿（二轮复审协议）**：
    - 当用户修改 `.tex` 后点击 **`改后复审`** 或在对话中要求“再审一次 / 复审 / 看看改得怎么样”时：先调用 `arena_open` 读取上一轮拍板记录，再调用 `arena_lock_context` 重读磁盘最新 `.tex`。
    - 重点核验上一轮拍板为 `edit_body` 的位置是否改到位且未引入新破绽；**绝对尊重**用户已锁定为 `rebuttal_only` / `ignore` 的边界问题（严禁翻旧账重复施压）。

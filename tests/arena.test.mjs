@@ -38,6 +38,8 @@ test('multi-file LaTeX \\input parsing, ESWA detection & Highlights 85-char chec
       join(dir, 'main.tex'),
       `\\documentclass[review]{elsarticle}
 \\journal{Expert Systems with Applications}
+\\newcommand{\\sampleRankIC}{0.1962}
+\\newcommand{\\withArg}[1]{\\textbf{#1}}
 \\begin{document}
 \\begin{abstract}
 Our expert system achieves fast and accurate industrial fault diagnosis under heavy noise.
@@ -73,6 +75,8 @@ Alice: Conceptualization.
     assert.equal(ms.preflight.highlights.overLimitCount, 1);
     assert.equal(ms.preflight.hasCredit, true);
     assert.equal(ms.preflight.hasDataAvailability, false);
+    assert.equal(ms.texMacros.sampleRankIC, '0.1962', 'must extract parameterless macros');
+    assert.equal(ms.texMacros.withArg, undefined, 'must skip parameterized macros');
 
     const loc = locateQuoteInManuscript(ms, 'single-run accuracy of 95.2\\%.');
     assert.equal(loc.found, true);
@@ -191,6 +195,15 @@ The proposed method resolves the latency bottleneck effectively.
     const html = res.contents[0].text;
     assert.ok(html.includes('Paper Arena'));
     assert.ok(html.includes('pa-pop-menu'));
+    assert.ok(html.includes('pa-thesis-metric'), 'must render primaryMetric in non-overflowing block');
+    assert.ok(html.includes('pa-math-inline'), 'must include KaTeX MathML inline rendering');
+    assert.ok(html.includes('pa-math-display'), 'must include KaTeX MathML display rendering');
+    assert.ok(html.includes('pa-tex-macro-val'), 'must include simple LaTeX macro expansion rendering');
+    assert.ok(html.includes('渲染') && html.includes('源码'), 'must include rendered/raw toggle');
+    assert.ok(html.includes('修改正文'), 'must use self-check wording by default');
+    assert.ok(html.includes('保持原文'), 'must use keep-original wording by default');
+    assert.ok(html.includes('导出修改清单'), 'must use revision checklist export label by default');
+    assert.ok(html.includes('app_confirm_all_decisions'), 'must support explicit confirm-all action');
     assert.ok(html.includes('改后复审'), 'must use intuitive re-review label');
     assert.ok(!html.includes('重新收敛审稿'), 'must not keep confusing jargon button label');
     assert.ok(!/<select\b/i.test(html), 'must not use ugly native <select>');
@@ -286,17 +299,39 @@ The proposed method resolves the latency bottleneck effectively.
     assert.equal(cards[1].decision, 'rebuttal_only');
     assert.equal(cards[1].guardrails.offAxisWarning, true);
     assert.equal(cards[1].guardrails.defensivePatchWarning, true);
-    assert.ok(pubRes.structuredContent.contextSyncSummary.includes('[Paper Arena 已拍板审稿结论'));
+    assert.equal(pubRes.structuredContent.balance.decided, 0, 'newly published cards must start unconfirmed');
+    assert.ok(pubRes.structuredContent.contextSyncSummary.includes('[Paper Arena 自查修改结论'));
+    assert.ok(
+      cards[1].guardrails.warnings.some((w) => w.code === 'off_axis' && !w.message.includes('Rebuttal')),
+      'self-check mode guardrails must not use Rebuttal wording'
+    );
     assert.ok(Array.isArray(pubRes.structuredContent.venueChecks));
     assert.equal(pubRes.structuredContent.categories.length, 5);
 
-    // 5. 导出 Rebuttal 矩阵，验证包含 Elsevier 标蓝 \textcolor{blue}{...}
+    // 4b. 显式点击单卡决策 -> decided === 1；一键采纳全部 -> decided === total
+    const decOneRes = await client.callTool({
+      name: 'app_set_card_decision',
+      arguments: { cardId: cards[0].id, decision: 'edit_body' },
+    });
+    assert.ok(!decOneRes.isError);
+    assert.equal(decOneRes.structuredContent.balance.decided, 1);
+
+    const confirmAllRes = await client.callTool({
+      name: 'app_confirm_all_decisions',
+      arguments: {},
+    });
+    assert.ok(!confirmAllRes.isError);
+    assert.equal(confirmAllRes.structuredContent.balance.decided, confirmAllRes.structuredContent.balance.total);
+
+    // 5. 默认自查模式导出《论文投稿前自查修改清单》，验证包含 Elsevier 标蓝 \textcolor{blue}{...} 且不含 Rebuttal 标题
     const expRes = await client.callTool({
       name: 'arena_export_artifact',
-      arguments: { outputPath: join(workDir, 'rebuttal.md') },
+      arguments: { outputPath: join(workDir, 'checklist.md') },
     });
     assert.ok(!expRes.isError);
+    assert.ok(expRes.structuredContent.exportedMarkdown.includes('# 论文投稿前自查修改清单'));
     assert.ok(expRes.structuredContent.exportedMarkdown.includes('\\textcolor{blue}{'));
+    assert.ok(!expRes.structuredContent.exportedMarkdown.includes('Response to Reviewer'));
 
     // 6. 二轮改后复审记忆与自动磁盘重读验证
     const oldWords = pubRes.structuredContent.session.manuscriptTotalWords;
@@ -324,6 +359,7 @@ The proposed method resolves the latency bottleneck effectively.
     assert.ok(reReviewRes.structuredContent.prompt.includes('二轮改后复审'));
     assert.ok(reReviewRes.structuredContent.contextBody.includes('已采纳改稿待核验'));
     assert.ok(reReviewRes.structuredContent.contextBody.includes('已锁定免改边界项'));
+    assert.ok(reReviewRes.structuredContent.contextBody.includes('保持原文'));
     const reloadedState = await client.callTool({ name: 'app_get_state', arguments: {} });
     assert.notEqual(reloadedState.structuredContent.session.manuscriptTotalWords, oldWords);
   } finally {
@@ -393,6 +429,7 @@ We report 92.1\\% accuracy on a single run.
     assert.ok(payloadRes.structuredContent.baselineUpdatedAt);
     assert.ok(payloadRes.structuredContent.standalonePrompt.includes('Reviewer #1: Please clarify multi-seed variance.'));
     assert.ok(payloadRes.structuredContent.standalonePrompt.includes('conversationId="workspace_draft"'));
+    assert.ok(payloadRes.structuredContent.quickPrompt && !payloadRes.structuredContent.quickPrompt.includes('\n'), 'must return concise single-line quickPrompt');
 
     // 3. 绑定至自动新建的 spawnedConv 后发布审稿卡，前端按 spawnedConv 轮询可立即拿到卡片
     const bindRes = await client.callTool({
@@ -425,11 +462,12 @@ We report 92.1\\% accuracy on a single run.
     const polled = await client.callTool({ name: 'app_get_state', arguments: { conversationId: spawnedConv } });
     assert.equal(polled.structuredContent.session.majorItems.length, 1);
 
-    // 4. 0-Token 直接落盘导出 Rebuttal 矩阵
+    // 4. 粘贴了真实审稿信时，0-Token 直接落盘导出 Rebuttal 矩阵
     const expRes = await client.callTool({ name: 'app_direct_export', arguments: { conversationId: spawnedConv } });
     assert.ok(!expRes.isError);
     assert.ok(expRes.structuredContent.writtenPath.endsWith('paper_rebuttal_matrix.md'));
     const exportedText = readFileSync(expRes.structuredContent.writtenPath, 'utf-8');
+    assert.ok(exportedText.includes('# Point-by-Point Rebuttal 对照矩阵'));
     assert.ok(exportedText.includes('补充多随机种子方差'));
 
     // 5. 未注入 LS 环境变量时 app_try_server_dispatch 安全返回 dispatched:false
@@ -439,6 +477,32 @@ We report 92.1\\% accuracy on a single run.
     });
     assert.ok(!srvRes.isError);
     assert.equal(srvRes.structuredContent.dispatched, false);
+
+    // 6. panelBootedAt 自动跟进机制：不传时严格隔离，传入早于新会话的时间戳时自动跟进
+    const futureTs = new Date(Date.now() + 60_000).toISOString();
+    const pastTs = new Date(Date.now() - 60_000).toISOString();
+    const isolatedRes = await client.callTool({ name: 'app_get_state', arguments: {} });
+    assert.equal(isolatedRes.structuredContent.session.conversationId, 'workspace_draft');
+    const noFollowFuture = await client.callTool({
+      name: 'app_get_state',
+      arguments: { panelBootedAt: futureTs },
+    });
+    assert.equal(noFollowFuture.structuredContent.session.conversationId, 'workspace_draft');
+    const followedRes = await client.callTool({
+      name: 'app_get_state',
+      arguments: { panelBootedAt: pastTs },
+    });
+    assert.equal(followedRes.structuredContent.autoFollowed, true);
+    assert.equal(followedRes.structuredContent.session.conversationId, spawnedConv);
+    assert.equal(followedRes.structuredContent.session.majorItems.length, 1);
+
+    // 7. pickConvId 安全性：args.conversationId='workspace_draft' 不得覆盖宿主注入的真实 UUID
+    const metaPriorityRes = await client.callTool({
+      name: 'app_get_state',
+      arguments: { conversationId: 'workspace_draft' },
+      _meta: { 'antigravity.google/conversation_id': spawnedConv },
+    });
+    assert.equal(metaPriorityRes.structuredContent.session.conversationId, spawnedConv);
   } finally {
     await client.close();
     rmSync(workDir, { recursive: true, force: true });

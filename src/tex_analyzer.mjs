@@ -521,6 +521,41 @@ function buildLineSections(content, isTex) {
 }
 
 /**
+ * 从 .tex 文件列表中提取无参简单宏定义（\newcommand / \renewcommand / \providecommand / \def），
+ * 用于前端渲染时把 \dtnRollFiveRankIC{} 等结果宏还原为真实数值或符号。
+ */
+export function extractSimpleTexMacros(files) {
+  const macros = {};
+  let count = 0;
+  const MAX_MACROS = 300;
+  const cmdRe = /\\(?:newcommand|renewcommand|providecommand)\*?\s*\{?\\([a-zA-Z]{2,60})\}?\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}/g;
+  const defRe = /\\def\s*\\([a-zA-Z]{2,60})\s*\{([^{}]*)\}/g;
+
+  for (const f of files || []) {
+    if (count >= MAX_MACROS) break;
+    const content = stripTexComments(f?.content || '');
+    for (const re of [cmdRe, defRe]) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(content)) !== null) {
+        if (count >= MAX_MACROS) break;
+        const fullMatch = m[0];
+        const name = m[1];
+        const rawVal = String(m[2] || '').trim();
+        // 跳过带参数的宏
+        if (/\[[1-9]\]/.test(fullMatch) || /#[1-9]/.test(rawVal)) continue;
+        if (!rawVal || rawVal.length > 80) continue;
+        if (!(name in macros)) {
+          macros[name] = rawVal;
+          count++;
+        }
+      }
+    }
+  }
+  return macros;
+}
+
+/**
  * 加载手稿（支持 .tex 多文件递归展开、.md/.txt 直读、.pdf 降级提取文本）。
  */
 export function loadManuscript(entryPath) {
@@ -593,6 +628,7 @@ export function loadManuscript(entryPath) {
   }
 
   const totalWords = files.reduce((sum, f) => sum + countProseWords(f.content), 0);
+  const texMacros = ext === '.tex' ? extractSimpleTexMacros(files) : {};
   const preflight =
     ext === '.tex'
       ? inspectLatexPreflight(files, rootDir)
@@ -634,6 +670,7 @@ export function loadManuscript(entryPath) {
     totalWords,
     preflight,
     files,
+    texMacros,
     sections: sections.slice(0, 32),
   };
 }
@@ -741,6 +778,7 @@ export function scanGuardrailWarnings({
   wordBudgetMode = 'balanced',
   hasTrimCandidate = false,
   thesisImpact = 'core_aligned',
+  isRebuttalMode = false,
 }) {
   const warnings = [];
   let defensivePatchWarning = false;
@@ -766,7 +804,9 @@ export function scanGuardrailWarnings({
     warnings.push({
       code: 'top_heavy',
       severity: 'warn',
-      message: `头重脚轻禁区：${roleLabel}不建议新增 +${actualDeltaWords} 词，优先仅在 Rebuttal 回复或就地收缩动词边界。`,
+      message: isRebuttalMode
+        ? `头重脚轻禁区：${roleLabel}不建议新增 +${actualDeltaWords} 词，优先仅在 Rebuttal 回复或就地收缩动词边界。`
+        : `篇幅护栏：${roleLabel}属核心展示区，不建议净增 +${actualDeltaWords} 词，建议选择「保持原文」或就地精简替换。`,
     });
   }
 
@@ -784,7 +824,9 @@ export function scanGuardrailWarnings({
     warnings.push({
       code: 'off_axis',
       severity: 'info',
-      message: '偏离主战场预警：已默认锁定为“仅在 Rebuttal 界定范围，不改乱正文主线”。',
+      message: isRebuttalMode
+        ? '偏离主战场预警：已默认锁定为“仅在 Rebuttal 界定范围，不改乱正文主线”。'
+        : '主线保护：该项偏离核心主张，已默认建议「保持原文」，避免改散正文主线。',
     });
   }
 

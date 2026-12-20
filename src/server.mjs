@@ -40,14 +40,16 @@ function getAppHtmlPath() {
   return join(getRootDir(), 'dist', 'app.html');
 }
 
+const DRAFT_HYDRATE_MAX_AGE_MS = 30 * 60 * 1000;
+
 function pickConvId(args, extra) {
-  const candidate = String(
-    args?.conversationId ||
-      extra?._meta?.['antigravity.google/conversation_id'] ||
-      process.env.PAPER_ARENA_CONVERSATION_ID ||
-      ''
-  ).trim();
-  if (!candidate) return 'workspace_draft';
+  const argId = String(args?.conversationId || '').trim();
+  const metaId = String(extra?._meta?.['antigravity.google/conversation_id'] || '').trim();
+  const envId = String(process.env.PAPER_ARENA_CONVERSATION_ID || '').trim();
+  // 'workspace_draft' 只是未绑定的占位 ID，绝不可覆盖宿主注入的真实会话 UUID
+  const explicitNonDraft = argId && argId !== 'workspace_draft' ? argId : '';
+  const candidate = explicitNonDraft || metaId || envId || argId;
+  if (!candidate || candidate === 'workspace_draft') return 'workspace_draft';
   if (isUuidConversationId(candidate)) {
     return resolveRootConversationId(candidate, resolveBrainDir());
   }
@@ -55,19 +57,31 @@ function pickConvId(args, extra) {
 }
 
 /**
- * 若新拉起会话尚未同步手稿上下文，但 workspace_draft 中已加载有效手稿，自动继承防止竞态。
+ * 若新拉起会话尚未同步手稿上下文，但 workspace_draft 中 30 分钟内已加载有效手稿，自动继承防止竞态。
  */
 function hydrateFromDraftIfNeeded(store, session, convId) {
-  if (convId === 'workspace_draft' || session.manuscriptPath?.trim()) return session;
+  if (convId === 'workspace_draft') return session;
+  const hasAnyState =
+    Boolean(session.manuscriptPath?.trim()) ||
+    Boolean(session.reviewerInput?.trim()) ||
+    (session.majorItems?.length || 0) + (session.polishItems?.length || 0) > 0;
+  if (hasAnyState) return session;
   const draftPath = store.getSessionPath('workspace_draft');
   if (!existsSync(draftPath)) return session;
   const draft = store.loadSession('workspace_draft');
-  if (!draft.manuscriptPath?.trim()) return session;
+  const draftUpdatedMs = Date.parse(String(draft.updatedAt || ''));
+  const isFresh = Number.isFinite(draftUpdatedMs) && Date.now() - draftUpdatedMs <= DRAFT_HYDRATE_MAX_AGE_MS;
+  const draftHasUseful =
+    Boolean(draft.manuscriptPath?.trim()) ||
+    Boolean(draft.reviewerInput?.trim()) ||
+    Boolean(draft.coreThesis?.claim?.trim());
+  if (!isFresh || !draftHasUseful) return session;
   const merged = {
     ...draft,
     conversationId: convId,
     coreThesis: { ...(draft.coreThesis || { claim: '', primaryMetric: '', nonGoals: '' }) },
     sections: Array.isArray(draft.sections) ? [...draft.sections] : [],
+    texMacros: draft.texMacros && typeof draft.texMacros === 'object' ? { ...draft.texMacros } : {},
     majorItems: Array.isArray(draft.majorItems) ? draft.majorItems.map((c) => ({ ...c })) : [],
     polishItems: Array.isArray(draft.polishItems) ? draft.polishItems.map((c) => ({ ...c })) : [],
     nitpicks: Array.isArray(draft.nitpicks) ? draft.nitpicks.map((n) => ({ ...n })) : [],
@@ -78,24 +92,33 @@ function hydrateFromDraftIfNeeded(store, session, convId) {
   return merged;
 }
 
+function isRebuttalSession(session) {
+  return session?.mode === 'manuscript' && Boolean(session?.reviewerInput?.trim());
+}
+
 function summarizeArena(snap) {
   const s = snap.session;
   const v = snap.activeVenue;
   const b = snap.balance;
+  const isRebuttal = isRebuttalSession(s);
   if (!s.manuscriptPath && s.majorItems.length === 0 && s.polishItems.length === 0) {
     return `Paper Arena 已就绪（当前期刊透镜：${v.shortLabel} · ${v.categoryLabel || ''}）。请先加载 .tex / .md / .pdf 手稿。`;
   }
+  const modeLabel = s.mode === 'reading' ? '外刊精读' : isRebuttal ? '审稿返修' : '投稿前自查';
+  const keepLabel = isRebuttal ? '仅回复审稿人' : '保持原文';
   const base = [
-    `Paper Arena [${s.mode === 'reading' ? '外刊精读' : '手稿攻防'}] · 期刊透镜：${v.shortLabel} (${v.peerReviewBadge || ''})`,
+    `Paper Arena [${modeLabel}] · 期刊透镜：${v.shortLabel} (${v.peerReviewBadge || ''})`,
     s.manuscriptPath ? `手稿：${s.manuscriptPath}（净散文约 ${s.manuscriptTotalWords} 词）` : '手稿：未指定',
-    `卡片：Major ${s.majorItems.length}/3 · Polish ${s.polishItems.length}/3 · Nitpicks ${s.nitpicks.length}`,
-    `膨胀均衡仪：正文修改 ${b.editBodyCount} 处（净变化 ${b.netDeltaWords >= 0 ? '+' : ''}${b.netDeltaWords} 词 / 预算 ${b.maxNetWords} 词，${b.label}）· 仅 Rebuttal ${b.rebuttalOnlyCount} 处`,
+    isRebuttal
+      ? `卡片：Major ${s.majorItems.length}/3 · Polish ${s.polishItems.length}/3 · Nitpicks ${s.nitpicks.length}`
+      : `清单：必改项 ${s.majorItems.length}/3 · 优化项 ${s.polishItems.length}/3 · 次要细节 ${s.nitpicks.length}`,
+    `膨胀均衡仪：计划改正文 ${b.editBodyCount} 处（净变化 ${b.netDeltaWords >= 0 ? '+' : ''}${b.netDeltaWords} 词 / 预算 ${b.maxNetWords} 词，${b.label}）· ${keepLabel} ${b.rebuttalOnlyCount} 处 · 已确认 ${b.decided}/${b.total}`,
   ];
   const liveCtx = snap.contextSyncSummary || buildLiveContextSummary(s, v, b);
   if (liveCtx) {
     const decisionLines = liveCtx.split('\n').slice(3);
     if (decisionLines.length > 0) {
-      base.push('当前拍板状态：', ...decisionLines);
+      base.push(isRebuttal ? '当前拍板状态：' : '当前确认状态：', ...decisionLines);
     }
   }
   return base.join('\n');
@@ -118,7 +141,7 @@ const ReviewCardInputSchema = z.object({
   critique: z.string().min(1).max(800).describe('精确质疑点或精读洞察'),
   verbatimQuote: z.string().min(1).describe('原文精确引用片段（服务端将核验存在性与行号）'),
   proposedRewrite: z.string().default('').describe('最小替换改稿草稿（可选，留空表示仅在 Rebuttal 回复）'),
-  rebuttalDraft: z.string().default('').describe('礼貌、坚定且不卑不亢的 Rebuttal 回复草稿'),
+  rebuttalDraft: z.string().default('').describe('自查模式下填写「若保留原文时的理由或备忘说明」（面向作者，禁止写感谢审稿人套话）；仅在用户粘贴审稿信的返修模式下填写礼貌坚定的 Rebuttal 回复草稿'),
   suggestedDecision: DecisionEnum.optional().describe('建议默认分流决策'),
   thesisImpact: z
     .enum(['core_aligned', 'minor_clarification', 'off_axis_warning'])
@@ -134,7 +157,7 @@ const NitpickSchema = z.object({
   location: z.string().max(120).default(''),
 });
 
-function buildCardRecord(raw, bucket, idx, manuscript, venue) {
+function buildCardRecord(raw, bucket, idx, manuscript, venue, isRebuttalMode = false) {
   const id = raw.id || `${bucket}_${idx + 1}`;
   const loc = manuscript ? locateQuoteInManuscript(manuscript, raw.verbatimQuote) : {
     found: false,
@@ -175,6 +198,7 @@ function buildCardRecord(raw, bucket, idx, manuscript, venue) {
     wordBudgetMode: venue.wordBudgetMode,
     hasTrimCandidate: Boolean(trimCandidate),
     thesisImpact: raw.thesisImpact,
+    isRebuttalMode,
   });
 
   // 护栏强制默认分流：偏离主战场 或 头重脚轻禁区 -> 默认锁定仅 Rebuttal
@@ -217,14 +241,27 @@ function buildCardRecord(raw, bucket, idx, manuscript, venue) {
   };
 }
 
-function decisionLabel(decision) {
+function decisionLabel(decision, isRebuttalMode = false) {
+  if (isRebuttalMode) {
+    switch (decision) {
+      case 'edit_body':
+        return '✂️ 改正文（最小替换）';
+      case 'rebuttal_only':
+        return '🛡️ 仅回复审稿人（不碰正文）';
+      case 'appendix_todo':
+        return '🧪 放附录 / 补实验';
+      case 'ignore':
+      default:
+        return '🗑️ 忽略';
+    }
+  }
   switch (decision) {
     case 'edit_body':
-      return '✂️ 等量替换正文';
+      return '✂️ 修改正文（最小替换）';
     case 'rebuttal_only':
-      return '🛡️ 仅 Rebuttal 回复（不碰正文）';
+      return '🛡️ 保持原文（不动正文）';
     case 'appendix_todo':
-      return '🧪 附录 / 待补实验';
+      return '🧪 补实验 / 放附录';
     case 'ignore':
     default:
       return '🗑️ 忽略';
@@ -232,21 +269,37 @@ function decisionLabel(decision) {
 }
 
 function buildRebuttalMarkdown(session, venue, balance) {
+  const isRebuttalMode = isRebuttalSession(session);
   const cards = [...session.majorItems, ...session.polishItems];
-  const lines = [
-    `# Point-by-Point Rebuttal 对照矩阵`,
-    '',
-    `- **目标期刊透镜**：${venue.name}`,
-    `- **手稿文件**：\`${session.manuscriptPath || '未指定'}\`（${session.manuscriptFormat || 'tex'} · 净散文约 ${session.manuscriptTotalWords} 词）`,
-    `- **核心立意锚点**：${session.coreThesis?.claim || '（未锁定）'}`,
-    `- **返修标记风格**：${session.revisionStyle === 'elsevier_blue' ? 'Elsevier 标蓝模式（\\textcolor{blue}{...}）' : '纯净正文模式'}`,
-    `- **膨胀均衡仪**：正文修改 **${balance.editBodyCount}** 处（净变化 **${balance.netDeltaWords >= 0 ? '+' : ''}${balance.netDeltaWords}** 词 / 预算 ${balance.maxNetWords} 词，${balance.label}） · 仅 Rebuttal **${balance.rebuttalOnlyCount}** 处 · 附录/待补 **${balance.appendixCount}** 处`,
-    '',
-    '## 决策总览矩阵',
-    '',
-    '| # | 级别 | 位置 | 质疑摘要 | 处置策略 | 净字数变化 |',
-    '| --- | --- | --- | --- | --- | --- |',
-  ];
+  const lines = isRebuttalMode
+    ? [
+        `# Point-by-Point Rebuttal 对照矩阵`,
+        '',
+        `- **目标期刊透镜**：${venue.name}`,
+        `- **手稿文件**：\`${session.manuscriptPath || '未指定'}\`（${session.manuscriptFormat || 'tex'} · 净散文约 ${session.manuscriptTotalWords} 词）`,
+        `- **核心立意锚点**：${session.coreThesis?.claim || '（未锁定）'}`,
+        `- **返修标记风格**：${session.revisionStyle === 'elsevier_blue' ? 'Elsevier 标蓝模式（\\textcolor{blue}{...}）' : '纯净正文模式'}`,
+        `- **膨胀均衡仪**：正文修改 **${balance.editBodyCount}** 处（净变化 **${balance.netDeltaWords >= 0 ? '+' : ''}${balance.netDeltaWords}** 词 / 预算 ${balance.maxNetWords} 词，${balance.label}） · 仅回复审稿人 **${balance.rebuttalOnlyCount}** 处 · 附录/待补 **${balance.appendixCount}** 处`,
+        '',
+        '## 决策总览矩阵',
+        '',
+        '| # | 级别 | 位置 | 质疑摘要 | 处置策略 | 净字数变化 |',
+        '| --- | --- | --- | --- | --- | --- |',
+      ]
+    : [
+        `# 论文投稿前自查修改清单`,
+        '',
+        `- **目标期刊透镜**：${venue.name}`,
+        `- **手稿文件**：\`${session.manuscriptPath || '未指定'}\`（${session.manuscriptFormat || 'tex'} · 净散文约 ${session.manuscriptTotalWords} 词）`,
+        `- **核心立意锚点**：${session.coreThesis?.claim || '（未锁定）'}`,
+        `- **修改标记风格**：${session.revisionStyle === 'elsevier_blue' ? 'Elsevier 标蓝模式（\\textcolor{blue}{...}）' : '纯净正文模式'}`,
+        `- **篇幅控制统计**：计划修改正文 **${balance.editBodyCount}** 处（净变化 **${balance.netDeltaWords >= 0 ? '+' : ''}${balance.netDeltaWords}** 词 / 预算 ${balance.maxNetWords} 词，${balance.label}） · 保持原文 **${balance.rebuttalOnlyCount}** 处 · 补实验/放附录 **${balance.appendixCount}** 处`,
+        '',
+        '## 处理方案总览',
+        '',
+        '| # | 优先级 | 位置 | 问题摘要 | 处理方案 | 净字数变化 |',
+        '| --- | --- | --- | --- | --- | --- |',
+      ];
 
   cards.forEach((c, idx) => {
     const pos = c.location?.found ? `\`${c.location.relPath}:${c.location.startLine}\`` : '未锚定';
@@ -254,19 +307,30 @@ function buildRebuttalMarkdown(session, venue, balance) {
       c.decision === 'edit_body'
         ? `${c.actualDeltaWords - (c.useTrimCandidate && c.trimCandidate ? c.trimCandidate.wordsSaved : 0) >= 0 ? '+' : ''}${c.actualDeltaWords - (c.useTrimCandidate && c.trimCandidate ? c.trimCandidate.wordsSaved : 0)} 词`
         : '0 词';
-    lines.push(`| ${idx + 1} | ${c.bucket === 'major' ? 'Major' : 'Polish'} | ${pos} | ${c.title.replace(/\|/g, '/')} | ${decisionLabel(c.decision)} | ${delta} |`);
+    const tier = isRebuttalMode
+      ? c.bucket === 'major' ? 'Major' : 'Polish'
+      : c.bucket === 'major' ? '必改项' : '优化项';
+    lines.push(`| ${idx + 1} | ${tier} | ${pos} | ${c.title.replace(/\|/g, '/')} | ${decisionLabel(c.decision, isRebuttalMode)} | ${delta} |`);
   });
 
-  lines.push('', '## 逐条回复与最小修订明细', '');
+  lines.push('', isRebuttalMode ? '## 逐条回复与最小修订明细' : '## 逐条诊断与修改建议明细', '');
 
   cards.forEach((c, idx) => {
     const pos = c.location?.found ? `${c.location.relPath}:${c.location.startLine}-${c.location.endLine}` : '全文';
-    lines.push(`### ${idx + 1}. [${c.bucket === 'major' ? 'Major' : 'Polish'}] ${c.title}`);
-    lines.push(`- **策略**：${decisionLabel(c.decision)}`);
+    const tier = isRebuttalMode
+      ? c.bucket === 'major' ? 'Major' : 'Polish'
+      : c.bucket === 'major' ? '必改项' : '优化项';
+    lines.push(`### ${idx + 1}. [${tier}] ${c.title}`);
+    lines.push(`- **${isRebuttalMode ? '策略' : '处理方案'}**：${decisionLabel(c.decision, isRebuttalMode)}`);
     lines.push(`- **定位**：\`${pos}\`（章节角色：\`${c.location?.sectionRole || 'body'}\`）`);
-    lines.push(`- **审稿质疑**：${c.critique}`);
+    lines.push(`- **${isRebuttalMode ? '审稿质疑' : '问题诊断'}**：${c.critique}`);
     if (c.rebuttalDraft) {
-      lines.push('', '**Response to Reviewer:**', '', `> ${c.rebuttalDraft.replace(/\n/g, '\n> ')}`);
+      lines.push(
+        '',
+        isRebuttalMode ? '**Response to Reviewer:**' : '**保留理由 / 备忘说明：**',
+        '',
+        `> ${c.rebuttalDraft.replace(/\n/g, '\n> ')}`
+      );
     }
     if (c.decision === 'edit_body' && c.proposedRewrite) {
       const renderedAfter =
@@ -274,9 +338,9 @@ function buildRebuttalMarkdown(session, venue, balance) {
           ? `\\textcolor{blue}{${c.proposedRewrite}}`
           : c.proposedRewrite;
       lines.push('', '**修改前原文：**', '```latex', c.verbatimQuote, '```');
-      lines.push('**最小替换稿：**', '```latex', renderedAfter, '```');
+      lines.push(isRebuttalMode ? '**最小替换稿：**' : '**建议修改：**', '```latex', renderedAfter, '```');
       if (c.useTrimCandidate && c.trimCandidate) {
-        lines.push(`**对冲删减项（省去 ${c.trimCandidate.wordsSaved} 词，\`${c.trimCandidate.relPath}:${c.trimCandidate.startLine}\`）：**`, '```latex', c.trimCandidate.verbatimQuote, '```');
+        lines.push(`**同步删减冗余句（省去 ${c.trimCandidate.wordsSaved} 词，\`${c.trimCandidate.relPath}:${c.trimCandidate.startLine}\`）：**`, '```latex', c.trimCandidate.verbatimQuote, '```');
       }
     }
     lines.push('');
@@ -330,11 +394,12 @@ function buildReadingOutlineMarkdown(session, venue) {
 }
 
 function buildEditInstructionPayload(session, venue) {
+  const isRebuttalMode = isRebuttalSession(session);
   const edits = [...session.majorItems, ...session.polishItems].filter(
     (c) => c.decision === 'edit_body' && c.proposedRewrite.trim()
   );
   if (edits.length === 0) {
-    return '当前没有勾选「等量替换正文」的卡片，无需改动 .tex 原文。';
+    return `当前没有选择「${isRebuttalMode ? '改正文' : '修改正文'}」的条目，无需改动 .tex 原文。`;
   }
   const styleHint =
     session.revisionStyle === 'elsevier_blue'
@@ -345,7 +410,7 @@ function buildEditInstructionPayload(session, venue) {
     const loc = c.location?.found ? `${c.location.absPath || c.location.relPath} (L${c.location.startLine}-L${c.location.endLine})` : '请在手稿中核对位置';
     const trimBlock =
       c.useTrimCandidate && c.trimCandidate
-        ? `\n  - 同步对冲删减（${c.trimCandidate.relPath}:L${c.trimCandidate.startLine}）：\`${c.trimCandidate.verbatimQuote}\``
+        ? `\n  - 同步删减冗余句（${c.trimCandidate.relPath}:L${c.trimCandidate.startLine}）：\`${c.trimCandidate.verbatimQuote}\``
         : '';
     return [
       `${idx + 1}. **${c.title}** — 目标文件：\`${loc}\``,
@@ -355,7 +420,7 @@ function buildEditInstructionPayload(session, venue) {
   });
 
   return [
-    `请根据我在 Paper Arena 拍板的最小修改方案，使用 \`edit_file\` 对手稿进行精准局部修改（切勿扩大重写范围，以便我通过原生红绿 Diff 逐处确认）：`,
+    `请根据我在 Paper Arena 确认的最小修改方案，使用 \`edit_file\` 对手稿进行精准局部修改（切勿扩大重写范围，以便我通过原生红绿 Diff 逐处确认）：`,
     `- 期刊透镜：${venue.shortLabel}`,
     `- 标记规范：${styleHint}`,
     '',
@@ -422,6 +487,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
     },
     async (args = {}, extra) => {
       const convId = pickConvId(args, extra);
+      hydrateFromDraftIfNeeded(store, store.loadSession(convId), convId);
       const snap = store.getSnapshot(convId);
       return {
         content: [{ type: 'text', text: summarizeArena(snap) }],
@@ -498,6 +564,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
           session.manuscriptTotalWords = ms.totalWords;
           session.preflight = ms.preflight;
           session.sections = ms.sections;
+          session.texMacros = ms.texMacros || {};
           if (!args.venueId && !args.customVenueProfile && ms.preflight?.detectionConfidence === 'high') {
             session.venueId = ms.preflight.detectedVenueId;
             const detectedVenue = getVenueById(dataDir, session.venueId);
@@ -600,9 +667,10 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         }
       }
 
+      const isRebuttal = isRebuttalSession(session);
       session.summary = args.summary || '';
-      session.majorItems = args.majorItems.map((item, i) => buildCardRecord(item, 'major', i, manuscript, venue));
-      session.polishItems = args.polishItems.map((item, i) => buildCardRecord(item, 'polish', i, manuscript, venue));
+      session.majorItems = args.majorItems.map((item, i) => buildCardRecord(item, 'major', i, manuscript, venue, isRebuttal));
+      session.polishItems = args.polishItems.map((item, i) => buildCardRecord(item, 'polish', i, manuscript, venue, isRebuttal));
       session.nitpicks = (args.nitpicks || []).map((n, i) => ({
         id: n.id || `nit_${i + 1}`,
         title: n.title,
@@ -678,13 +746,28 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
     'app_get_state',
     {
       title: '读取 Paper Arena 当前状态',
-      inputSchema: { conversationId: z.string().optional() },
+      inputSchema: {
+        conversationId: z.string().optional(),
+        panelBootedAt: z.string().optional().describe('可选：前端面板挂载时间戳；未绑定真实 UUID 时用于自动跟进该时间点后活跃的新会话'),
+      },
       _meta: { ui: { visibility: ['app'] } },
     },
     async (args = {}, extra) => {
-      const convId = pickConvId(args, extra);
+      let convId = pickConvId(args, extra);
+      let autoFollowed = false;
+      if (convId === 'workspace_draft' && args?.panelBootedAt) {
+        const draft = store.loadSession('workspace_draft');
+        const followedId = store.findRecentActiveSession(args.panelBootedAt, draft.manuscriptPath);
+        if (followedId) {
+          convId = followedId;
+          autoFollowed = true;
+        }
+      }
       const snap = store.getSnapshot(convId);
-      return { content: [{ type: 'text', text: 'ok' }], structuredContent: snap };
+      return {
+        content: [{ type: 'text', text: 'ok' }],
+        structuredContent: autoFollowed ? { ...snap, autoFollowed: true } : snap,
+      };
     }
   );
 
@@ -747,6 +830,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         session.manuscriptTotalWords = ms.totalWords;
         session.preflight = ms.preflight;
         session.sections = ms.sections;
+        session.texMacros = ms.texMacros || {};
         if (ms.preflight?.detectionConfidence === 'high') {
           session.venueId = ms.preflight.detectedVenueId;
           const v = getVenueById(dataDir, session.venueId);
@@ -790,6 +874,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         session.manuscriptTotalWords = ms.totalWords;
         session.preflight = ms.preflight;
         session.sections = ms.sections;
+        session.texMacros = ms.texMacros || {};
         store.saveSession(session);
         return {
           content: [{ type: 'text', text: 'ok' }],
@@ -828,10 +913,19 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
       const convId = pickConvId(args, extra);
       const session = store.loadSession(convId);
       if (args.mode) session.mode = args.mode;
+      const venue = getVenueById(dataDir, session.venueId);
+      let shouldRecheck = false;
       if (args.venueId) {
         session.venueId = args.venueId;
-        const venue = getVenueById(dataDir, args.venueId);
-        // 切换期刊透镜后重算严苛限页告警
+        shouldRecheck = true;
+      }
+      if (typeof args.reviewerInput === 'string' && args.reviewerInput !== session.reviewerInput) {
+        session.reviewerInput = args.reviewerInput;
+        shouldRecheck = true;
+      }
+      if (shouldRecheck) {
+        const isRebuttal = isRebuttalSession(session);
+        // 切换期刊透镜或自查/返修模式后重算护栏提示与口吻
         const recheck = (list) =>
           list.map((c) => ({
             ...c,
@@ -842,6 +936,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
               wordBudgetMode: venue.wordBudgetMode,
               hasTrimCandidate: Boolean(c.trimCandidate && c.useTrimCandidate),
               thesisImpact: c.thesisImpact,
+              isRebuttalMode: isRebuttal,
             }),
           }));
         session.majorItems = recheck(session.majorItems);
@@ -849,7 +944,6 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
       }
       if (args.revisionStyle) session.revisionStyle = args.revisionStyle;
       if (args.coreThesis) session.coreThesis = args.coreThesis;
-      if (typeof args.reviewerInput === 'string') session.reviewerInput = args.reviewerInput;
       store.saveSession(session);
       return { content: [{ type: 'text', text: 'ok' }], structuredContent: store.getSnapshot(convId) };
     }
@@ -895,12 +989,32 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
           wordBudgetMode: venue.wordBudgetMode,
           hasTrimCandidate: Boolean(next.trimCandidate && next.useTrimCandidate),
           thesisImpact: next.thesisImpact,
+          isRebuttalMode: isRebuttalSession(session),
         });
         return next;
       };
 
       session.majorItems = session.majorItems.map(updateOne);
       session.polishItems = session.polishItems.map(updateOne);
+      store.saveSession(session);
+      return { content: [{ type: 'text', text: 'ok' }], structuredContent: store.getSnapshot(convId) };
+    }
+  );
+
+  server.registerTool(
+    'app_confirm_all_decisions',
+    {
+      title: '一键采纳当前全部默认建议并标记已确认',
+      inputSchema: {
+        conversationId: z.string().optional(),
+      },
+      _meta: { ui: { visibility: ['app'] } },
+    },
+    async (args = {}, extra) => {
+      const convId = pickConvId(args, extra);
+      const session = store.loadSession(convId);
+      session.majorItems = (session.majorItems || []).map((c) => ({ ...c, userTouched: true }));
+      session.polishItems = (session.polishItems || []).map((c) => ({ ...c, userTouched: true }));
       store.saveSession(session);
       return { content: [{ type: 'text', text: 'ok' }], structuredContent: store.getSnapshot(convId) };
     }
@@ -969,6 +1083,7 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
             session.manuscriptTotalWords = ms.totalWords;
             session.preflight = ms.preflight;
             session.sections = ms.sections;
+            session.texMacros = ms.texMacros || {};
             store.saveSession(session);
           } catch {
             // 保留已有会话快照
@@ -985,23 +1100,24 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
           const accepted = prevCards.filter((c) => c.decision === 'edit_body');
           const lockedOut = prevCards.filter((c) => c.decision === 'rebuttal_only' || c.decision === 'ignore');
           const appendixTodo = prevCards.filter((c) => c.decision === 'appendix_todo');
-          prompt = `请重读磁盘最新修改后的 \`${session.manuscriptPath || '当前手稿'}\` 执行 Paper Arena 二轮改后复审（目标期刊：${venueLine}）：先核验上一轮采纳改稿项是否已妥善落地，严禁对已锁定为“仅 Rebuttal / 忽略”的边界问题翻旧账，若核心硬伤已清零可发布 0 条 Major（严禁为凑数强行挑刺），最后调用 arena_publish_review 更新看板。`;
+          prompt = `请重读磁盘最新修改后的 \`${session.manuscriptPath || '当前手稿'}\` 执行 Paper Arena 二轮改后复审（目标期刊：${venueLine}，投稿前自查修改口吻）：先核验上一轮采纳改稿项是否已妥善落地，严禁对已确认“保持原文 / 忽略”的边界问题翻旧账，若核心硬伤已清零可发布 0 条必改项（严禁为凑数强行挑刺），最后调用 arena_publish_review 更新看板。`;
           contextLabel = '二轮改后复审记忆';
           contextBody = [
             `目标期刊透镜：${venueLine}`,
+            `口吻要求：面向作者本人按「投稿前自查修改」口吻撰写诊断与备忘说明，严禁使用回复审稿人套话（如“感谢审稿人”）。`,
             `当前手稿净散文字数：约 ${session.manuscriptTotalWords} 词`,
             `核心立意锚点：${session.coreThesis?.claim || '（请结合最新手稿核验）'}`,
-            '--- 上一轮拍板记忆（二审严格遵守） ---',
+            '--- 上一轮确认记忆（二审严格遵守） ---',
             accepted.length > 0
               ? `1. 已采纳改稿待核验 (${accepted.length} 处)：\n${accepted.map((c) => `   - [${c.bucket.toUpperCase()}] ${c.title} (${c.location?.relPath || '正文'}:L${c.location?.startLine || '-'})`).join('\n')}`
               : '1. 已采纳改稿待核验：无',
             lockedOut.length > 0
-              ? `2. 已锁定免改边界项 (${lockedOut.length} 处，严禁翻旧账重复要求改正文)：\n${lockedOut.map((c) => `   - [${c.decision}] ${c.title}`).join('\n')}`
+              ? `2. 已锁定免改边界项 (${lockedOut.length} 处，严禁翻旧账重复要求改正文)：\n${lockedOut.map((c) => `   - [${c.decision === 'ignore' ? '已忽略' : '保持原文'}] ${c.title}`).join('\n')}`
               : '2. 已锁定免改边界项：无',
             appendixTodo.length > 0
-              ? `3. 已分流至附录/待补 (${appendixTodo.length} 处)：\n${appendixTodo.map((c) => `   - ${c.title}`).join('\n')}`
+              ? `3. 已分流至补实验/放附录 (${appendixTodo.length} 处)：\n${appendixTodo.map((c) => `   - ${c.title}`).join('\n')}`
               : '',
-            '注意：严禁为凑满 3+3 强行移动球门挑刺；若核心硬伤已解决，请直接提交 majorItems: [] 宣布达到投稿/返修就绪状态。',
+            '注意：严禁为凑满 3+3 强行移动球门挑刺；若核心硬伤已解决，请直接提交 majorItems: [] 宣布达到投稿就绪状态。',
           ]
             .filter(Boolean)
             .join('\n');
@@ -1011,23 +1127,26 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
               ? `请用 Paper Arena 的「外刊精读」模式拆解 \`${session.manuscriptPath || '当前论文'}\`，按 ${venue.shortLabel} 标准提炼最多 3 个关键洞察/隐藏假设与 3 个组会提问弹药并调用 arena_publish_review。`
               : hasRealReview
                 ? `请将我粘贴的真实审稿人意见/Deep Review 报告吸纳进 Paper Arena，针对 \`${session.manuscriptPath || '当前手稿'}\` 按 ${venueLine} 标准收敛裁剪（Major≤3, Polish≤3）并调用 arena_publish_review。`
-                : `请对 \`${session.manuscriptPath || '当前手稿'}\` 执行 Paper Arena 防膨胀审稿（目标期刊：${venueLine}），先调用 arena_lock_context 锁定 1 句话核心立意，再做 AC 合并裁剪（Major≤3, Polish≤3）并调用 arena_publish_review。`;
-          contextLabel = hasRealReview ? '真实审稿意见与上下文' : 'Paper Arena 审稿约束';
+                : `请对 \`${session.manuscriptPath || '当前手稿'}\` 执行 Paper Arena 投稿前防膨胀自查（目标期刊：${venueLine}），先调用 arena_lock_context 锁定 1 句话核心立意，再以面向作者的自查修改口吻提炼最多 3 条必改项与 3 条优化项并调用 arena_publish_review。`;
+          contextLabel = hasRealReview ? '真实审稿意见与上下文' : 'Paper Arena 自查约束';
           contextBody = [
             `目标期刊透镜：${venueLine}`,
             `红线要求：${venue.redlines.join('；')}`,
             `核心立意锚点：${session.coreThesis?.claim || '（请根据摘要与引言自动提炼并锁定）'}`,
-            `严禁向 Abstract / Intro 开场 / Conclusion 插入免责声明补丁；优先等量替换（Δ≈0）或仅在 Rebuttal 回复。`,
+            hasRealReview
+              ? `严禁向 Abstract / Intro 开场 / Conclusion 插入免责声明补丁；优先等量替换（Δ≈0）或仅在 Rebuttal 回复。`
+              : `口吻要求：面向作者本人按「投稿前自查修改」口吻撰写 summary、critique（直接说问题和改法），rebuttalDraft 填写「若保留原文时的理由或备忘说明」，严禁使用“Thank you for the reviewer's comment / 感谢审稿人”等回复审稿人模板；严禁向 Abstract / Intro 开场 / Conclusion 插入免责声明补丁。`,
             hasRealReview ? `\n--- 用户粘贴的原始审稿意见 ---\n${session.reviewerInput.slice(0, 12000)}` : '',
           ]
             .filter(Boolean)
             .join('\n');
         }
       } else if (args.action === 'apply_diff') {
-        prompt = '请按 Paper Arena 已拍板的最小修改方案，使用 edit_file 生成原生红绿 Diff 供我逐处确认。';
-        contextLabel = `Paper Arena 最小改动 (${balance.editBodyCount} 处)`;
+        prompt = '请按 Paper Arena 已确认的最小修改方案，使用 edit_file 生成原生红绿 Diff 供我逐处确认。';
+        contextLabel = `Paper Arena 应用正文修改 (${balance.editBodyCount} 处)`;
         contextBody = buildEditInstructionPayload(session, venue);
       } else if (args.action === 'export_rebuttal') {
+        const isRebuttal = isRebuttalSession(session);
         markdown =
           session.mode === 'reading'
             ? buildReadingOutlineMarkdown(session, venue)
@@ -1035,8 +1154,10 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         prompt =
           session.mode === 'reading'
             ? '请将 Paper Arena 导出的《外刊批判性精读与组会大纲》整理为可批注 Artifact（如需 PPT 可联动 office-academic-skill / ppt-master）。'
-            : '请将 Paper Arena 导出的《Point-by-Point Rebuttal 对照矩阵》生成为可批注 Artifact。';
-        contextLabel = session.mode === 'reading' ? '外刊精读大纲' : 'Rebuttal 对照矩阵';
+            : isRebuttal
+              ? '请将 Paper Arena 导出的《Point-by-Point Rebuttal 对照矩阵》生成为可批注 Artifact。'
+              : '请将 Paper Arena 导出的《论文投稿前自查修改清单》生成为可批注 Artifact。';
+        contextLabel = session.mode === 'reading' ? '外刊精读大纲' : isRebuttal ? 'Rebuttal 对照矩阵' : '投稿前自查修改清单';
         contextBody = markdown;
       } else if (args.action === 'check_citations') {
         prompt = `请使用 citation-checker / Citations Viewer 顺带核查 \`${session.manuscriptPath || '当前手稿'}\` 的引文 DOI 真伪与支撑度。`;
@@ -1048,11 +1169,26 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
         ? `请针对手稿 \`${session.manuscriptPath}\` 执行，并在调用 arena_open / arena_lock_context / arena_publish_review / arena_export_artifact 时传入 conversationId="${convId}"。`
         : '';
       const standalonePrompt = [prompt, anchorNote, contextBody].filter(Boolean).join('\n\n');
+      const isRebuttal = isRebuttalSession(session);
+      const targetVenueLabel = args.customVenueName?.trim() || venue.shortLabel;
+      const quickPrompt =
+        args.action === 'review_now'
+          ? session.mode === 'reading'
+            ? `请用 Paper Arena 对 ${session.manuscriptPath || '当前论文'} 按 ${targetVenueLabel} 标准做外刊精读并同步到右侧面板。`
+            : isRebuttal
+              ? `请用 Paper Arena 对 ${session.manuscriptPath || '当前手稿'} 按 ${targetVenueLabel} 标准收敛我暂存的审稿意见并同步到右侧面板。`
+              : `请用 Paper Arena 对 ${session.manuscriptPath || '当前手稿'} 按 ${targetVenueLabel} 标准执行投稿前防膨胀自查修改（我在右侧面板选好的配置已暂存，完成后请同步展示在右侧面板）。`
+          : args.action === 'apply_diff'
+            ? `请按我在 Paper Arena 确认的修改方案，使用 edit_file 局部修改 ${session.manuscriptPath || '当前手稿'}。`
+            : args.action === 'export_rebuttal'
+              ? `请调用 arena_export_artifact 导出当前 Paper Arena 的${session.mode === 'reading' ? '组会精读大纲' : isRebuttal ? 'Rebuttal 对照矩阵' : '投稿前自查修改清单'}。`
+              : `请使用 citation-checker 核查 ${session.manuscriptPath || '当前手稿'} 的引文真伪。`;
 
       return {
         content: [{ type: 'text', text: 'ok' }],
         structuredContent: {
           prompt,
+          quickPrompt,
           standalonePrompt,
           contextLabel,
           contextBody,
@@ -1099,7 +1235,12 @@ export function createPaperArenaServer(dataDir = resolveDataDir()) {
           ? buildReadingOutlineMarkdown(session, venue)
           : buildRebuttalMarkdown(session, venue, balance);
 
-      const suffix = session.mode === 'reading' ? '_reading_outline.md' : '_rebuttal_matrix.md';
+      const suffix =
+        session.mode === 'reading'
+          ? '_reading_outline.md'
+          : isRebuttalSession(session)
+            ? '_rebuttal_matrix.md'
+            : '_revision_checklist.md';
       const stem = session.manuscriptPath
         ? basename(session.manuscriptPath, extname(session.manuscriptPath)).replace(/[^\w\u4e00-\u9fa5.-]/g, '_')
         : `paper_arena_${sanitizeSessionId(convId)}`;

@@ -127,6 +127,8 @@ html, body {
 .pa-hero {
   position: relative;
   flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
   background: var(--pa-surface);
   border: 1px solid var(--pa-border);
   border-radius: 14px;
@@ -489,6 +491,9 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 10px;
   font-weight: 600;
   padding: 1.5px 6.5px;
@@ -543,20 +548,63 @@ html, body {
   background: linear-gradient(90deg, var(--pa-accent-soft), var(--pa-indigo-soft));
   border: 1px solid color-mix(in srgb, var(--pa-accent) 24%, transparent);
   border-radius: 9px;
-  padding: 5.5px 9px;
+  padding: 6px 9px;
   font-size: 11px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pa-thesis-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pa-thesis-claim {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pa-thesis-metric {
+  display: block;
+  max-width: 100%;
+  width: fit-content;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  padding: 2px 8px;
+  border-radius: 7px;
+  color: var(--pa-info);
+  border: 1px solid color-mix(in srgb, var(--pa-info) 30%, transparent);
+  background: var(--pa-indigo-soft);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pa-file-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   padding: 2px 2px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pa-file-bar > span.pa-truncate {
+  min-width: 0;
+  flex: 1 1 140px;
 }
 
 .pa-mono {
@@ -574,6 +622,8 @@ html, body {
 .pa-main {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -590,8 +640,10 @@ html, body {
 
 .pa-evidence-pane {
   display: none;
+  min-width: 0;
   border-right: 1px solid var(--pa-border);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 12px 13px;
   flex-direction: column;
   gap: 10px;
@@ -653,7 +705,9 @@ html, body {
 
 .pa-cards-pane {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 10px 12px 16px;
   display: flex;
   flex-direction: column;
@@ -703,6 +757,9 @@ html, body {
   font-size: 11.4px;
   color: var(--pa-fg);
   line-height: 1.44;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* 优雅引导卡（Onboarding） */
@@ -762,6 +819,8 @@ html, body {
 /* ── Overleaf 级审稿决策卡 ─────────────────────────────────────────────── */
 .pa-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--pa-bg);
   border: 1px solid var(--pa-border);
   border-left: 3.5px solid var(--pa-indigo);
@@ -770,6 +829,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
 
@@ -786,6 +847,7 @@ html, body {
 
 .pa-card-head {
   cursor: pointer;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -811,12 +873,22 @@ html, body {
   font-weight: 800;
   color: var(--pa-fg);
   line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pa-card-critique {
   font-size: 11.4px;
   color: var(--pa-sub);
   line-height: 1.46;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pa-card-critique strong {
+  color: var(--pa-fg);
 }
 
 .pa-diff-box {
@@ -826,6 +898,138 @@ html, body {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.6px;
   line-height: 1.5;
+}
+
+.pa-diff-box.rendered {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif);
+  font-size: 11.4px;
+  line-height: 1.62;
+}
+
+.pa-evidence-body.rendered {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif);
+  font-size: 11.2px;
+  line-height: 1.62;
+}
+
+/* ── KaTeX MathML 公式与 LaTeX 富文本样式 ──────────────────────────────── */
+.pa-math-inline {
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 1px;
+  color: inherit;
+}
+
+.pa-math-inline math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
+  font-size: 1.03em;
+  line-height: 1.1;
+}
+
+.pa-math-display {
+  display: block;
+  margin: 6px 0;
+  padding: 6px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--pa-fg) 3.5%, transparent);
+  color: inherit;
+}
+
+.pa-math-display math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
+  font-size: 1.08em;
+}
+
+.pa-tex-ref,
+.pa-tex-cite {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  line-height: 1.25;
+  padding: 0 4px;
+  border-radius: 4px;
+  vertical-align: baseline;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pa-tex-ref {
+  color: var(--pa-info);
+  background: var(--pa-indigo-soft);
+  border: 1px solid color-mix(in srgb, var(--pa-info) 24%, transparent);
+}
+
+.pa-tex-cite {
+  color: var(--pa-accent);
+  background: var(--pa-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--pa-accent) 24%, transparent);
+}
+
+.pa-tex-macro-val {
+  border-bottom: 1px dotted color-mix(in srgb, var(--pa-accent) 55%, transparent);
+  cursor: help;
+}
+
+.pa-tex-macro {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pa-fg) 6%, transparent);
+  color: var(--pa-sub);
+}
+
+.pa-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  padding: 0.5px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pa-fg) 6.5%, transparent);
+  color: var(--pa-fg);
+}
+
+.pa-fallback-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--pa-indigo-soft);
+  border: 1px solid color-mix(in srgb, var(--pa-info) 32%, transparent);
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: var(--pa-fg);
+}
+
+.pa-fallback-cmd {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  color: var(--pa-sub);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pa-seg-compact button {
+  padding: 1.5px 6px;
+  font-size: 10px;
+}
+
+.pa-diff-del .pa-diff-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-decoration: none;
+}
+
+.pa-diff-box:not(.rendered) .pa-diff-del .pa-diff-text {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--pa-danger) 50%, transparent);
 }
 
 .pa-diff-del {
@@ -883,6 +1087,9 @@ html, body {
   display: flex;
   align-items: flex-start;
   gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   font-size: 10.8px;
   cursor: pointer;
   background: color-mix(in srgb, var(--pa-ok) 6.5%, var(--pa-elevated));
@@ -905,6 +1112,9 @@ html, body {
   padding: 5px 8px;
   border-radius: 0 7px 7px 0;
   line-height: 1.44;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pa-rebuttal-quote strong {
@@ -919,8 +1129,11 @@ html, body {
   border-radius: 7px;
   padding: 4px 8px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pa-warn-line.off-axis {
@@ -954,6 +1167,9 @@ html, body {
   color: var(--pa-sub);
   border-radius: 7px;
   padding: 4.5px 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 10.6px;
   font-weight: 600;
   cursor: pointer;
@@ -1003,6 +1219,45 @@ html, body {
   text-decoration: line-through;
 }
 
+.pa-dec-btn.suggested-edit_body {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--pa-indigo) 65%, transparent);
+  background: color-mix(in srgb, var(--pa-indigo-soft) 65%, var(--pa-surface));
+  color: var(--pa-indigo);
+}
+
+.pa-dec-btn.suggested-rebuttal_only {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--pa-ok) 65%, transparent);
+  background: color-mix(in srgb, var(--pa-ok) 6%, var(--pa-surface));
+  color: var(--pa-ok);
+}
+
+.pa-dec-btn.suggested-appendix_todo {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--pa-warn) 65%, transparent);
+  background: color-mix(in srgb, var(--pa-warn) 6%, var(--pa-surface));
+  color: var(--pa-warn);
+}
+
+.pa-dec-btn.suggested-ignore {
+  border-style: dashed;
+  border-color: var(--pa-border-strong);
+  background: var(--pa-elevated);
+  color: var(--pa-sub);
+}
+
+.pa-sug-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 0 3.5px;
+  border-radius: 3.5px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
 .pa-kbd {
   font-family: ui-monospace, Menlo, monospace;
   font-size: 9px;
@@ -1016,6 +1271,10 @@ html, body {
 }
 
 .pa-drawer {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   background: var(--pa-elevated);
   border: 1px solid var(--pa-border);
   border-radius: 9px;
@@ -1028,6 +1287,8 @@ html, body {
 /* ── 底部可视化膨胀均衡仪 & 上下文同步灯 ──────────────────────────────── */
 .pa-footer {
   flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
   background: var(--pa-surface);
   border: 1px solid var(--pa-border);
   border-radius: 14px;

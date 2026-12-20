@@ -29,9 +29,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.regexpCode = exports2.getEsmExportName = exports2.getProperty = exports2.safeStringify = exports2.stringify = exports2.strConcat = exports2.addCodeArg = exports2.str = exports2._ = exports2.nil = exports2._Code = exports2.Name = exports2.IDENTIFIER = exports2._CodeOrName = void 0;
@@ -183,9 +183,9 @@ var require_code = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ValueScope = exports2.ValueScopeName = exports2.Scope = exports2.varKinds = exports2.UsedValueState = void 0;
@@ -328,9 +328,9 @@ var require_scope = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.or = exports2.and = exports2.not = exports2.CodeGen = exports2.operators = exports2.varKinds = exports2.ValueScopeName = exports2.ValueScope = exports2.Scope = exports2.Name = exports2.regexpCode = exports2.stringify = exports2.getProperty = exports2.nil = exports2.strConcat = exports2.str = exports2._ = void 0;
@@ -1048,9 +1048,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/util.js
+// node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/util.js"(exports2) {
+  "node_modules/ajv/dist/compile/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.checkStrictMode = exports2.getErrorPath = exports2.Type = exports2.useFunc = exports2.setEvaluated = exports2.evaluatedPropsToName = exports2.mergeEvaluated = exports2.eachItem = exports2.unescapeJsonPointer = exports2.escapeJsonPointer = exports2.escapeFragment = exports2.unescapeFragment = exports2.schemaRefOrVal = exports2.schemaHasRulesButRef = exports2.schemaHasRules = exports2.checkUnknownRules = exports2.alwaysValidSchema = exports2.toHash = void 0;
@@ -1215,9 +1215,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/names.js
+// node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/names.js"(exports2) {
+  "node_modules/ajv/dist/compile/names.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -1254,9 +1254,9 @@ var require_names = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/errors.js
+// node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/errors.js"(exports2) {
+  "node_modules/ajv/dist/compile/errors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendErrors = exports2.resetErrorsCount = exports2.reportExtraError = exports2.reportError = exports2.keyword$DataError = exports2.keywordError = void 0;
@@ -1376,9 +1376,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.boolOrEmptySchema = exports2.topBoolOrEmptySchema = void 0;
@@ -1427,9 +1427,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/rules.js
+// node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/rules.js"(exports2) {
+  "node_modules/ajv/dist/compile/rules.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getRules = exports2.isJSONType = void 0;
@@ -1458,9 +1458,9 @@ var require_rules = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
@@ -1481,9 +1481,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reportTypeError = exports2.checkDataTypes = exports2.checkDataType = exports2.coerceAndCheckDataType = exports2.getJSONTypes = exports2.getSchemaTypes = exports2.DataType = void 0;
@@ -1665,9 +1665,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.assignDefaults = void 0;
@@ -1702,9 +1702,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/code.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateUnion = exports2.validateArray = exports2.usePattern = exports2.callValidateCode = exports2.schemaProperties = exports2.allSchemaProperties = exports2.noPropertyInData = exports2.propertyInData = exports2.isOwnProperty = exports2.hasPropFunc = exports2.reportMissingProp = exports2.checkMissingProp = exports2.checkReportMissingProp = void 0;
@@ -1835,9 +1835,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateKeywordUsage = exports2.validSchemaType = exports2.funcKeywordCode = exports2.macroKeywordCode = void 0;
@@ -1953,9 +1953,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendSubschemaMode = exports2.extendSubschemaData = exports2.getSubschema = void 0;
@@ -2036,9 +2036,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/fast-deep-equal/index.js
+// node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../agy-flow-studio/node_modules/fast-deep-equal/index.js"(exports2, module2) {
+  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function equal(a, b) {
       if (a === b) return true;
@@ -2071,9 +2071,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/json-schema-traverse/index.js
+// node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../agy-flow-studio/node_modules/json-schema-traverse/index.js"(exports2, module2) {
+  "node_modules/json-schema-traverse/index.js"(exports2, module2) {
     "use strict";
     var traverse = module2.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -2159,9 +2159,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/resolve.js
+// node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/resolve.js"(exports2) {
+  "node_modules/ajv/dist/compile/resolve.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getSchemaRefs = exports2.resolveUrl = exports2.normalizeId = exports2._getFullPath = exports2.getFullPath = exports2.inlineRef = void 0;
@@ -2315,9 +2315,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/validate/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getData = exports2.KeywordCxt = exports2.validateFunctionCode = void 0;
@@ -2823,9 +2823,9 @@ var require_validate = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
+  "node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -2839,9 +2839,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/ref_error.js"(exports2) {
+  "node_modules/ajv/dist/compile/ref_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -2856,9 +2856,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/compile/index.js
+// node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/compile/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.resolveSchema = exports2.getCompilingSchema = exports2.resolveRef = exports2.compileSchema = exports2.SchemaEnv = void 0;
@@ -3080,9 +3080,9 @@ var require_compile = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/refs/data.json
+// node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/refs/data.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/data.json"(exports2, module2) {
     module2.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -3099,9 +3099,9 @@ var require_data = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/fast-uri/lib/utils.js
+// node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "../agy-flow-studio/node_modules/fast-uri/lib/utils.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/utils.js"(exports2, module2) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -3633,9 +3633,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/fast-uri/lib/schemes.js
+// node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../agy-flow-studio/node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3844,9 +3844,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/fast-uri/index.js
+// node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../agy-flow-studio/node_modules/fast-uri/index.js"(exports2, module2) {
+  "node_modules/fast-uri/index.js"(exports2, module2) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -4274,9 +4274,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/runtime/uri.js
+// node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/runtime/uri.js"(exports2) {
+  "node_modules/ajv/dist/runtime/uri.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -4285,9 +4285,9 @@ var require_uri = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/core.js
+// node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/core.js"(exports2) {
+  "node_modules/ajv/dist/core.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = void 0;
@@ -4896,9 +4896,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var def = {
@@ -4911,9 +4911,9 @@ var require_id = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.callRef = exports2.getValidate = void 0;
@@ -5033,9 +5033,9 @@ var require_ref = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var id_1 = require_id();
@@ -5054,9 +5054,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5086,9 +5086,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5114,9 +5114,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function ucs2length(str) {
@@ -5140,9 +5140,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5172,9 +5172,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5209,9 +5209,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5238,9 +5238,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5320,9 +5320,9 @@ var require_required = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5349,9 +5349,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/runtime/equal.js
+// node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/runtime/equal.js"(exports2) {
+  "node_modules/ajv/dist/runtime/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -5360,9 +5360,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -5427,9 +5427,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5456,9 +5456,9 @@ var require_const = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5505,9 +5505,9 @@ var require_enum = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -5543,9 +5543,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateAdditionalItems = void 0;
@@ -5596,9 +5596,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateTuple = void 0;
@@ -5653,9 +5653,9 @@ var require_items = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var items_1 = require_items();
@@ -5670,9 +5670,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5705,9 +5705,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5799,9 +5799,9 @@ var require_contains = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateSchemaDeps = exports2.validatePropertyDeps = exports2.error = void 0;
@@ -5893,9 +5893,9 @@ var require_dependencies = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5936,9 +5936,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6042,9 +6042,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -6100,9 +6100,9 @@ var require_properties = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6174,9 +6174,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6205,9 +6205,9 @@ var require_not = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6222,9 +6222,9 @@ var require_anyOf = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6280,9 +6280,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6307,9 +6307,9 @@ var require_allOf = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6376,9 +6376,9 @@ var require_if = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6394,9 +6394,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -6442,9 +6442,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6532,9 +6532,9 @@ var require_format = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var format_1 = require_format();
@@ -6543,9 +6543,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.contentVocabulary = exports2.metadataVocabulary = void 0;
@@ -6566,9 +6566,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -6588,9 +6588,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DiscrError = void 0;
@@ -6602,9 +6602,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6707,9 +6707,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
     module2.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -6864,9 +6864,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv/dist/ajv.js
+// node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../agy-flow-studio/node_modules/ajv/dist/ajv.js"(exports2, module2) {
+  "node_modules/ajv/dist/ajv.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MissingRefError = exports2.ValidationError = exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = exports2.Ajv = void 0;
@@ -6934,9 +6934,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv-formats/dist/formats.js
+// node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../agy-flow-studio/node_modules/ajv-formats/dist/formats.js"(exports2) {
+  "node_modules/ajv-formats/dist/formats.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatNames = exports2.fastFormats = exports2.fullFormats = void 0;
@@ -7137,9 +7137,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv-formats/dist/limit.js
+// node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../agy-flow-studio/node_modules/ajv-formats/dist/limit.js"(exports2) {
+  "node_modules/ajv-formats/dist/limit.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatLimitDefinition = void 0;
@@ -7209,9 +7209,9 @@ var require_limit = __commonJS({
   }
 });
 
-// ../agy-flow-studio/node_modules/ajv-formats/dist/index.js
+// node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../agy-flow-studio/node_modules/ajv-formats/dist/index.js"(exports2, module2) {
+  "node_modules/ajv-formats/dist/index.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -7262,7 +7262,7 @@ var import_node_fs4 = require("node:fs");
 var import_node_path4 = require("node:path");
 var import_node_url = require("node:url");
 
-// ../agy-flow-studio/node_modules/zod/v3/external.js
+// node_modules/zod/v3/external.js
 var external_exports = {};
 __export(external_exports, {
   BRAND: () => BRAND,
@@ -7374,7 +7374,7 @@ __export(external_exports, {
   void: () => voidType
 });
 
-// ../agy-flow-studio/node_modules/zod/v3/helpers/util.js
+// node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -7508,7 +7508,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../agy-flow-studio/node_modules/zod/v3/ZodError.js
+// node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -7626,7 +7626,7 @@ ZodError.create = (issues) => {
   return error2;
 };
 
-// ../agy-flow-studio/node_modules/zod/v3/locales/en.js
+// node_modules/zod/v3/locales/en.js
 var errorMap = (issue2, _ctx) => {
   let message;
   switch (issue2.code) {
@@ -7729,7 +7729,7 @@ var errorMap = (issue2, _ctx) => {
 };
 var en_default = errorMap;
 
-// ../agy-flow-studio/node_modules/zod/v3/errors.js
+// node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default;
 function setErrorMap(map) {
   overrideErrorMap = map;
@@ -7738,7 +7738,7 @@ function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../agy-flow-studio/node_modules/zod/v3/helpers/parseUtil.js
+// node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path, errorMaps, issueData } = params;
   const fullPath = [...path, ...issueData.path || []];
@@ -7848,14 +7848,14 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// ../agy-flow-studio/node_modules/zod/v3/helpers/errorUtil.js
+// node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../agy-flow-studio/node_modules/zod/v3/types.js
+// node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
   constructor(parent, value, path, key) {
     this._cachedPath = [];
@@ -11303,7 +11303,7 @@ var coerce = {
 };
 var NEVER = INVALID;
 
-// ../agy-flow-studio/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var NEVER2 = Object.freeze({
   status: "aborted"
 });
@@ -11363,7 +11363,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -11884,7 +11884,7 @@ var Class = class {
   }
 };
 
-// ../agy-flow-studio/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 var initializer = (inst, def) => {
   inst.name = "$ZodError";
   Object.defineProperty(inst, "_zod", {
@@ -11959,7 +11959,7 @@ function formatError(error2, _mapper) {
   return fieldErrors;
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 var _parse = (_Err) => (schema, value, _ctx, _params) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: false }) : { async: false };
   const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -12011,7 +12011,7 @@ var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeParseAsync = /* @__PURE__ */ _safeParseAsync($ZodRealError);
 
-// ../agy-flow-studio/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][^\s-]{8,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
@@ -12069,7 +12069,7 @@ var _null = /null/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// ../agy-flow-studio/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a;
   inst._zod ?? (inst._zod = {});
@@ -12454,7 +12454,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../agy-flow-studio/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = []) {
     this.content = [];
@@ -12490,14 +12490,14 @@ var Doc = class {
   }
 };
 
-// ../agy-flow-studio/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 0,
   patch: 0
 };
 
-// ../agy-flow-studio/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a;
   inst ?? (inst = {});
@@ -13735,7 +13735,7 @@ function handleRefineResult(result, payload, input, inst) {
   }
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var parsedType = (data) => {
   const t = typeof data;
   switch (t) {
@@ -13853,7 +13853,7 @@ function en_default2() {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var $output = Symbol("ZodOutput");
 var $input = Symbol("ZodInput");
 var $ZodRegistry = class {
@@ -13903,7 +13903,7 @@ function registry() {
 }
 var globalRegistry = /* @__PURE__ */ registry();
 
-// ../agy-flow-studio/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function _string(Class2, params) {
   return new Class2({
     type: "string",
@@ -14342,7 +14342,7 @@ function _refine(Class2, fn, _params) {
   return schema;
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 var JSONSchemaGenerator = class {
   constructor(params) {
     this.counter = 0;
@@ -15109,7 +15109,7 @@ function isTransforming(_schema, _ctx) {
   throw new Error(`Unknown schema type: ${def.type}`);
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/mini/schemas.js
+// node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
@@ -15155,7 +15155,7 @@ function object(shape, params) {
   return new ZodMiniObject(def);
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -15315,7 +15315,7 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports2 = {};
 __export(iso_exports2, {
   ZodISODate: () => ZodISODate,
@@ -15356,7 +15356,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var initializer2 = (inst, issues) => {
   $ZodError.init(inst, issues);
   inst.name = "ZodError";
@@ -15390,13 +15390,13 @@ var ZodRealError = $constructor("ZodError", initializer2, {
   Parent: Error
 });
 
-// ../agy-flow-studio/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
 var safeParseAsync3 = /* @__PURE__ */ _safeParseAsync(ZodRealError);
 
-// ../agy-flow-studio/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var ZodType2 = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   $ZodType.init(inst, def);
   inst.def = def;
@@ -16007,10 +16007,51 @@ function preprocess(fn, schema) {
   return pipe(transform(fn), schema);
 }
 
-// ../agy-flow-studio/node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 config(en_default2());
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+var MAX_ISSUES = 10;
+function limitIssues(schema) {
+  let count = 0;
+  let limited;
+  function build() {
+    const def = schema._zod.def;
+    const item = def.type === "array" ? def.element : def.valueType;
+    const counted = clone(item);
+    counted._zod.run = (payload, ctx) => {
+      if (count >= MAX_ISSUES)
+        return payload;
+      const result = item._zod.run(payload, ctx);
+      count += result.issues.length;
+      return result;
+    };
+    return clone(schema, { ...def, [def.type === "array" ? "element" : "valueType"]: counted });
+  }
+  schema._zod.run = (payload, ctx) => {
+    const outer = count;
+    count = 0;
+    try {
+      const result = (limited ?? (limited = build()))._zod.run(payload, ctx);
+      if (count >= MAX_ISSUES) {
+        if (result.issues.length === 0)
+          result.issues.push({ code: "custom", input: payload.value });
+        for (const issue2 of result.issues)
+          Object.assign(issue2, { continue: false });
+      }
+      return result;
+    } finally {
+      count = outer;
+    }
+  };
+  return schema;
+}
+function arrayOf(item) {
+  return limitIssues(array(item));
+}
+function recordOf(value) {
+  return limitIssues(record(string2(), value));
+}
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -16171,7 +16212,7 @@ var IconSchema = object2({
    *
    * If not provided, the client should assume that the icon can be used at any size.
    */
-  sizes: array(string2()).optional(),
+  sizes: arrayOf(string2()).optional(),
   /**
    * Optional specifier for the theme this icon is designed for. `light` indicates
    * the icon is designed to be used with a light background, and `dark` indicates
@@ -16193,7 +16234,7 @@ var IconsSchema = object2({
    * - `image/svg+xml` - SVG images (scalable but requires security precautions)
    * - `image/webp` - WebP images (modern, efficient format)
    */
-  icons: array(IconSchema).optional()
+  icons: arrayOf(IconSchema).optional()
 });
 var BaseMetadataSchema = object2({
   /** Intended for programmatic or logical use, but used as a display name in past specs or fallback */
@@ -16235,10 +16276,14 @@ var ElicitationCapabilitySchema = preprocess((value) => {
     }
   }
   return value;
-}, intersection(object2({
-  form: FormElicitationCapabilitySchema.optional(),
-  url: AssertObjectSchema.optional()
-}), record(string2(), unknown()).optional()));
+}, intersection(
+  object2({
+    form: FormElicitationCapabilitySchema.optional(),
+    url: AssertObjectSchema.optional()
+  }),
+  // The left side already returns form.
+  record(string2(), unknown()).overwrite(({ form: _form, ...rest }) => rest).optional()
+));
 var ClientTasksCapabilitySchema = looseObject({
   /**
    * Present if the client supports listing tasks.
@@ -16291,7 +16336,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the client supports.
    */
-  experimental: record(string2(), AssertObjectSchema).optional(),
+  experimental: recordOf(AssertObjectSchema).optional(),
   /**
    * Present if the client supports sampling from an LLM.
    */
@@ -16326,7 +16371,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Extensions that the client supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record(string2(), AssertObjectSchema).optional()
+  extensions: recordOf(AssertObjectSchema).optional()
 });
 var InitializeRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16344,7 +16389,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the server supports.
    */
-  experimental: record(string2(), AssertObjectSchema).optional(),
+  experimental: recordOf(AssertObjectSchema).optional(),
   /**
    * Present if the server supports sending log messages to the client.
    */
@@ -16391,7 +16436,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Extensions that the server supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record(string2(), AssertObjectSchema).optional()
+  extensions: recordOf(AssertObjectSchema).optional()
 });
 var InitializeResultSchema = ResultSchema.extend({
   /**
@@ -16507,7 +16552,7 @@ var ListTasksRequestSchema = PaginatedRequestSchema.extend({
   method: literal("tasks/list")
 });
 var ListTasksResultSchema = PaginatedResultSchema.extend({
-  tasks: array(TaskSchema)
+  tasks: arrayOf(TaskSchema)
 });
 var CancelTaskRequestSchema = RequestSchema.extend({
   method: literal("tasks/cancel"),
@@ -16556,7 +16601,7 @@ var AnnotationsSchema = object2({
   /**
    * Intended audience(s) for the resource.
    */
-  audience: array(RoleSchema).optional(),
+  audience: arrayOf(RoleSchema).optional(),
   /**
    * Importance hint for the resource, from 0 (least) to 1 (most).
    */
@@ -16630,13 +16675,13 @@ var ListResourcesRequestSchema = PaginatedRequestSchema.extend({
   method: literal("resources/list")
 });
 var ListResourcesResultSchema = PaginatedResultSchema.extend({
-  resources: array(ResourceSchema)
+  resources: arrayOf(ResourceSchema)
 });
 var ListResourceTemplatesRequestSchema = PaginatedRequestSchema.extend({
   method: literal("resources/templates/list")
 });
 var ListResourceTemplatesResultSchema = PaginatedResultSchema.extend({
-  resourceTemplates: array(ResourceTemplateSchema)
+  resourceTemplates: arrayOf(ResourceTemplateSchema)
 });
 var ResourceRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16652,7 +16697,7 @@ var ReadResourceRequestSchema = RequestSchema.extend({
   params: ReadResourceRequestParamsSchema
 });
 var ReadResourceResultSchema = ResultSchema.extend({
-  contents: array(union([TextResourceContentsSchema, BlobResourceContentsSchema]))
+  contents: arrayOf(union([TextResourceContentsSchema, BlobResourceContentsSchema]))
 });
 var ResourceListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/resources/list_changed"),
@@ -16702,7 +16747,7 @@ var PromptSchema = object2({
   /**
    * A list of arguments to use for templating the prompt.
    */
-  arguments: optional(array(PromptArgumentSchema)),
+  arguments: optional(arrayOf(PromptArgumentSchema)),
   /**
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
@@ -16713,7 +16758,7 @@ var ListPromptsRequestSchema = PaginatedRequestSchema.extend({
   method: literal("prompts/list")
 });
 var ListPromptsResultSchema = PaginatedResultSchema.extend({
-  prompts: array(PromptSchema)
+  prompts: arrayOf(PromptSchema)
 });
 var GetPromptRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16723,7 +16768,7 @@ var GetPromptRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
    * Arguments to use for templating the prompt.
    */
-  arguments: record(string2(), string2()).optional()
+  arguments: recordOf(string2()).optional()
 });
 var GetPromptRequestSchema = RequestSchema.extend({
   method: literal("prompts/get"),
@@ -16840,7 +16885,7 @@ var GetPromptResultSchema = ResultSchema.extend({
    * An optional description for the prompt.
    */
   description: string2().optional(),
-  messages: array(PromptMessageSchema)
+  messages: arrayOf(PromptMessageSchema)
 });
 var PromptListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/prompts/list_changed"),
@@ -16909,8 +16954,8 @@ var ToolSchema = object2({
    */
   inputSchema: object2({
     type: literal("object"),
-    properties: record(string2(), AssertObjectSchema).optional(),
-    required: array(string2()).optional()
+    properties: recordOf(AssertObjectSchema).optional(),
+    required: arrayOf(string2()).optional()
   }).catchall(unknown()),
   /**
    * An optional JSON Schema 2020-12 object defining the structure of the tool's output
@@ -16919,8 +16964,8 @@ var ToolSchema = object2({
    */
   outputSchema: object2({
     type: literal("object"),
-    properties: record(string2(), AssertObjectSchema).optional(),
-    required: array(string2()).optional()
+    properties: recordOf(AssertObjectSchema).optional(),
+    required: arrayOf(string2()).optional()
   }).catchall(unknown()).optional(),
   /**
    * Optional additional tool information.
@@ -16940,7 +16985,7 @@ var ListToolsRequestSchema = PaginatedRequestSchema.extend({
   method: literal("tools/list")
 });
 var ListToolsResultSchema = PaginatedResultSchema.extend({
-  tools: array(ToolSchema)
+  tools: arrayOf(ToolSchema)
 });
 var CallToolResultSchema = ResultSchema.extend({
   /**
@@ -16949,7 +16994,7 @@ var CallToolResultSchema = ResultSchema.extend({
    * If the Tool does not define an outputSchema, this field MUST be present in the result.
    * For backwards compatibility, this field is always present, but it may be empty.
    */
-  content: array(ContentBlockSchema).default([]),
+  content: arrayOf(ContentBlockSchema).default([]),
   /**
    * An object containing structured tool output.
    *
@@ -17052,7 +17097,7 @@ var ModelPreferencesSchema = object2({
   /**
    * Optional hints to use for model selection.
    */
-  hints: array(ModelHintSchema).optional(),
+  hints: arrayOf(ModelHintSchema).optional(),
   /**
    * How much to prioritize cost when selecting a model.
    */
@@ -17078,7 +17123,7 @@ var ToolChoiceSchema = object2({
 var ToolResultContentSchema = object2({
   type: literal("tool_result"),
   toolUseId: string2().describe("The unique identifier for the corresponding tool call."),
-  content: array(ContentBlockSchema).default([]),
+  content: arrayOf(ContentBlockSchema).default([]),
   structuredContent: object2({}).loose().optional(),
   isError: boolean2().optional(),
   /**
@@ -17097,7 +17142,7 @@ var SamplingMessageContentBlockSchema = discriminatedUnion("type", [
 ]);
 var SamplingMessageSchema = object2({
   role: RoleSchema,
-  content: union([SamplingMessageContentBlockSchema, array(SamplingMessageContentBlockSchema)]),
+  content: union([SamplingMessageContentBlockSchema, arrayOf(SamplingMessageContentBlockSchema)]),
   /**
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
@@ -17105,7 +17150,7 @@ var SamplingMessageSchema = object2({
   _meta: record(string2(), unknown()).optional()
 });
 var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
-  messages: array(SamplingMessageSchema),
+  messages: arrayOf(SamplingMessageSchema),
   /**
    * The server's preferences for which model to select. The client MAY modify or omit this request.
    */
@@ -17129,7 +17174,7 @@ var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    * The client MAY choose to sample fewer tokens than the requested maximum.
    */
   maxTokens: number2().int(),
-  stopSequences: array(string2()).optional(),
+  stopSequences: arrayOf(string2()).optional(),
   /**
    * Optional metadata to pass through to the LLM provider. The format of this metadata is provider-specific.
    */
@@ -17138,7 +17183,7 @@ var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    * Tools that the model may use during generation.
    * The client MUST return an error if this field is provided but ClientCapabilities.sampling.tools is not declared.
    */
-  tools: array(ToolSchema).optional(),
+  tools: arrayOf(ToolSchema).optional(),
   /**
    * Controls how the model uses tools.
    * The client MUST return an error if this field is provided but ClientCapabilities.sampling.tools is not declared.
@@ -17193,7 +17238,7 @@ var CreateMessageResultWithToolsSchema = ResultSchema.extend({
   /**
    * Response content. May be a single block or array. May include ToolUseContent if stopReason is "toolUse".
    */
-  content: union([SamplingMessageContentBlockSchema, array(SamplingMessageContentBlockSchema)])
+  content: union([SamplingMessageContentBlockSchema, arrayOf(SamplingMessageContentBlockSchema)])
 });
 var BooleanSchemaSchema = object2({
   type: literal("boolean"),
@@ -17222,14 +17267,14 @@ var UntitledSingleSelectEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  enum: array(string2()),
+  enum: arrayOf(string2()),
   default: string2().optional()
 });
 var TitledSingleSelectEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  oneOf: array(object2({
+  oneOf: arrayOf(object2({
     const: string2(),
     title: string2()
   })),
@@ -17239,8 +17284,8 @@ var LegacyTitledEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  enum: array(string2()),
-  enumNames: array(string2()).optional(),
+  enum: arrayOf(string2()),
+  enumNames: arrayOf(string2()).optional(),
   default: string2().optional()
 });
 var SingleSelectEnumSchemaSchema = union([UntitledSingleSelectEnumSchemaSchema, TitledSingleSelectEnumSchemaSchema]);
@@ -17252,9 +17297,9 @@ var UntitledMultiSelectEnumSchemaSchema = object2({
   maxItems: number2().optional(),
   items: object2({
     type: literal("string"),
-    enum: array(string2())
+    enum: arrayOf(string2())
   }),
-  default: array(string2()).optional()
+  default: arrayOf(string2()).optional()
 });
 var TitledMultiSelectEnumSchemaSchema = object2({
   type: literal("array"),
@@ -17263,12 +17308,12 @@ var TitledMultiSelectEnumSchemaSchema = object2({
   minItems: number2().optional(),
   maxItems: number2().optional(),
   items: object2({
-    anyOf: array(object2({
+    anyOf: arrayOf(object2({
       const: string2(),
       title: string2()
     }))
   }),
-  default: array(string2()).optional()
+  default: arrayOf(string2()).optional()
 });
 var MultiSelectEnumSchemaSchema = union([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema]);
 var EnumSchemaSchema = union([LegacyTitledEnumSchemaSchema, SingleSelectEnumSchemaSchema, MultiSelectEnumSchemaSchema]);
@@ -17290,8 +17335,8 @@ var ElicitRequestFormParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    */
   requestedSchema: object2({
     type: literal("object"),
-    properties: record(string2(), PrimitiveSchemaDefinitionSchema),
-    required: array(string2()).optional()
+    properties: recordOf(PrimitiveSchemaDefinitionSchema),
+    required: arrayOf(string2()).optional()
   })
 });
 var ElicitRequestURLParamsSchema = TaskAugmentedRequestParamsSchema.extend({
@@ -17342,7 +17387,7 @@ var ElicitResultSchema = ResultSchema.extend({
    * Per MCP spec, content is "typically omitted" for decline/cancel actions.
    * We normalize null to undefined for leniency while maintaining type compatibility.
    */
-  content: preprocess((val) => val === null ? void 0 : val, record(string2(), union([string2(), number2(), boolean2(), array(string2())])).optional())
+  content: preprocess((val) => val === null ? void 0 : val, recordOf(union([string2(), number2(), boolean2(), arrayOf(string2())])).optional())
 });
 var ResourceTemplateReferenceSchema = object2({
   type: literal("ref/resource"),
@@ -17377,7 +17422,7 @@ var CompleteRequestParamsSchema = BaseRequestParamsSchema.extend({
     /**
      * Previously-resolved variables in a URI template or prompt.
      */
-    arguments: record(string2(), string2()).optional()
+    arguments: recordOf(string2()).optional()
   }).optional()
 });
 var CompleteRequestSchema = RequestSchema.extend({
@@ -17401,7 +17446,7 @@ var CompleteResultSchema = ResultSchema.extend({
     /**
      * An array of completion values. Must not exceed 100 items.
      */
-    values: array(string2()).max(100),
+    values: limitIssues(array(string2()).max(100)),
     /**
      * The total number of completion options available. This can exceed the number of values actually sent in the response.
      */
@@ -17432,7 +17477,7 @@ var ListRootsRequestSchema = RequestSchema.extend({
   params: BaseRequestParamsSchema.optional()
 });
 var ListRootsResultSchema = ResultSchema.extend({
-  roots: array(RootSchema)
+  roots: arrayOf(RootSchema)
 });
 var RootsListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/roots/list_changed"),
@@ -17541,12 +17586,12 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/Options.js
+// node_modules/zod-to-json-schema/dist/esm/Options.js
 var ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
@@ -17580,7 +17625,7 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
   ...options
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/Refs.js
+// node_modules/zod-to-json-schema/dist/esm/Refs.js
 var getRefs = (options) => {
   const _options = getDefaultOptions(options);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -17601,7 +17646,7 @@ var getRefs = (options) => {
   };
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
+// node_modules/zod-to-json-schema/dist/esm/errorMessages.js
 function addErrorMessage(res, key, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
@@ -17617,7 +17662,7 @@ function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
   addErrorMessage(res, key, errorMessage, refs);
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
+// node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
 var getRelativePath = (pathA, pathB) => {
   let i = 0;
   for (; i < pathA.length && i < pathB.length; i++) {
@@ -17627,7 +17672,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/any.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/any.js
 function parseAnyDef(refs) {
   if (refs.target !== "openAi") {
     return {};
@@ -17643,7 +17688,7 @@ function parseAnyDef(refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/array.js
 function parseArrayDef(def, refs) {
   const res = {
     type: "array"
@@ -17667,7 +17712,7 @@ function parseArrayDef(def, refs) {
   return res;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
 function parseBigintDef(def, refs) {
   const res = {
     type: "integer",
@@ -17713,24 +17758,24 @@ function parseBigintDef(def, refs) {
   return res;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
 function parseBooleanDef() {
   return {
     type: "boolean"
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
 function parseBrandedDef(_def, refs) {
   return parseDef(_def.type._def, refs);
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
 var parseCatchDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/date.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/date.js
 function parseDateDef(def, refs, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -17789,7 +17834,7 @@ var integerDateParser = (def, refs) => {
   return res;
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/default.js
 function parseDefaultDef(_def, refs) {
   return {
     ...parseDef(_def.innerType._def, refs),
@@ -17797,12 +17842,12 @@ function parseDefaultDef(_def, refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
 function parseEffectsDef(_def, refs) {
   return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef(refs);
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -17810,7 +17855,7 @@ function parseEnumDef(def) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -17852,7 +17897,7 @@ function parseIntersectionDef(def, refs) {
   } : void 0;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
 function parseLiteralDef(def, refs) {
   const parsedType2 = typeof def.value;
   if (parsedType2 !== "bigint" && parsedType2 !== "number" && parsedType2 !== "boolean" && parsedType2 !== "string") {
@@ -17872,7 +17917,7 @@ function parseLiteralDef(def, refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -18197,7 +18242,7 @@ function stringifyRegExpWithFlags(regex, refs) {
   return pattern;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
 function parseRecordDef(def, refs) {
   if (refs.target === "openAi") {
     console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
@@ -18249,7 +18294,7 @@ function parseRecordDef(def, refs) {
   return schema;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
 function parseMapDef(def, refs) {
   if (refs.mapStrategy === "record") {
     return parseRecordDef(def, refs);
@@ -18274,7 +18319,7 @@ function parseMapDef(def, refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
   const actualKeys = Object.keys(def.values).filter((key) => {
@@ -18288,7 +18333,7 @@ function parseNativeEnumDef(def) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/never.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/never.js
 function parseNeverDef(refs) {
   return refs.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -18298,7 +18343,7 @@ function parseNeverDef(refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/null.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/null.js
 function parseNullDef(refs) {
   return refs.target === "openApi3" ? {
     enum: ["null"],
@@ -18308,7 +18353,7 @@ function parseNullDef(refs) {
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/union.js
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -18376,7 +18421,7 @@ var asAnyOf = (def, refs) => {
   return anyOf.length ? { anyOf } : void 0;
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
 function parseNullableDef(def, refs) {
   if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
     if (refs.target === "openApi3") {
@@ -18408,7 +18453,7 @@ function parseNullableDef(def, refs) {
   return base && { anyOf: [base, { type: "null" }] };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/number.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/number.js
 function parseNumberDef(def, refs) {
   const res = {
     type: "number"
@@ -18457,7 +18502,7 @@ function parseNumberDef(def, refs) {
   return res;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/object.js
 function parseObjectDef(def, refs) {
   const forceOptionalIntoNullable = refs.target === "openAi";
   const result = {
@@ -18527,7 +18572,7 @@ function safeIsOptional(schema) {
   }
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
 var parseOptionalDef = (def, refs) => {
   if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs);
@@ -18546,7 +18591,7 @@ var parseOptionalDef = (def, refs) => {
   } : parseAnyDef(refs);
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
 var parsePipelineDef = (def, refs) => {
   if (refs.pipeStrategy === "input") {
     return parseDef(def.in._def, refs);
@@ -18566,12 +18611,12 @@ var parsePipelineDef = (def, refs) => {
   };
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
 function parsePromiseDef(def, refs) {
   return parseDef(def.type._def, refs);
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/set.js
 function parseSetDef(def, refs) {
   const items = parseDef(def.valueType._def, {
     ...refs,
@@ -18591,7 +18636,7 @@ function parseSetDef(def, refs) {
   return schema;
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
 function parseTupleDef(def, refs) {
   if (def.rest) {
     return {
@@ -18619,24 +18664,24 @@ function parseTupleDef(def, refs) {
   }
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
 function parseUndefinedDef(refs) {
   return {
     not: parseAnyDef(refs)
   };
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
 function parseUnknownDef(refs) {
   return parseAnyDef(refs);
 }
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
 var parseReadonlyDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/selectParser.js
+// node_modules/zod-to-json-schema/dist/esm/selectParser.js
 var selectParser = (def, typeName, refs) => {
   switch (typeName) {
     case ZodFirstPartyTypeKind.ZodString:
@@ -18712,7 +18757,7 @@ var selectParser = (def, typeName, refs) => {
   }
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/parseDef.js
+// node_modules/zod-to-json-schema/dist/esm/parseDef.js
 function parseDef(def, refs, forceResolution = false) {
   const seenItem = refs.seen.get(def);
   if (refs.override) {
@@ -18768,7 +18813,7 @@ var addMeta = (def, refs, jsonSchema) => {
   return jsonSchema;
 };
 
-// ../agy-flow-studio/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+// node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
 var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
   let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
@@ -18830,7 +18875,7 @@ var zodToJsonSchema = (schema, options) => {
   return combined;
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function mapMiniTarget(t) {
   if (!t)
     return "draft-7";
@@ -18872,7 +18917,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -19849,7 +19894,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -19917,7 +19962,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -20130,7 +20175,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -20165,7 +20210,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -20536,7 +20581,7 @@ var Server = class extends Protocol {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
 var COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -20550,7 +20595,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name) {
   const warnings = [];
@@ -20608,7 +20653,7 @@ function validateAndWarnToolName(name) {
   return result.isValid;
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -20623,7 +20668,7 @@ var ExperimentalMcpServerTasks = class {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max) {
   let count = 0;
   const stack = [value];
@@ -21464,10 +21509,10 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var import_node_process = __toESM(require("node:process"), 1);
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options) {
@@ -21504,7 +21549,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// ../agy-flow-studio/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options) {
     this._stdin = _stdin;
@@ -22425,6 +22470,34 @@ function buildLineSections(content, isTex) {
   }
   return { roles, sectionTitles };
 }
+function extractSimpleTexMacros(files) {
+  const macros = {};
+  let count = 0;
+  const MAX_MACROS = 300;
+  const cmdRe = /\\(?:newcommand|renewcommand|providecommand)\*?\s*\{?\\([a-zA-Z]{2,60})\}?\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}/g;
+  const defRe = /\\def\s*\\([a-zA-Z]{2,60})\s*\{([^{}]*)\}/g;
+  for (const f of files || []) {
+    if (count >= MAX_MACROS) break;
+    const content = stripTexComments(f?.content || "");
+    for (const re of [cmdRe, defRe]) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(content)) !== null) {
+        if (count >= MAX_MACROS) break;
+        const fullMatch = m[0];
+        const name = m[1];
+        const rawVal = String(m[2] || "").trim();
+        if (/\[[1-9]\]/.test(fullMatch) || /#[1-9]/.test(rawVal)) continue;
+        if (!rawVal || rawVal.length > 80) continue;
+        if (!(name in macros)) {
+          macros[name] = rawVal;
+          count++;
+        }
+      }
+    }
+  }
+  return macros;
+}
 function loadManuscript(entryPath) {
   const absEntry = (0, import_node_path2.resolve)(String(entryPath || "").trim());
   if (!(0, import_node_fs2.existsSync)(absEntry) || !(0, import_node_fs2.statSync)(absEntry).isFile()) {
@@ -22491,6 +22564,7 @@ function loadManuscript(entryPath) {
     });
   }
   const totalWords = files.reduce((sum, f) => sum + countProseWords(f.content), 0);
+  const texMacros = ext === ".tex" ? extractSimpleTexMacros(files) : {};
   const preflight = ext === ".tex" ? inspectLatexPreflight(files, rootDir) : {
     ...detectVenueIdFromTex(files.map((f) => f.content).join("\n")),
     fileCount: files.length,
@@ -22526,6 +22600,7 @@ function loadManuscript(entryPath) {
     totalWords,
     preflight,
     files,
+    texMacros,
     sections: sections.slice(0, 32)
   };
 }
@@ -22618,7 +22693,8 @@ function scanGuardrailWarnings({
   actualDeltaWords = 0,
   wordBudgetMode = "balanced",
   hasTrimCandidate = false,
-  thesisImpact = "core_aligned"
+  thesisImpact = "core_aligned",
+  isRebuttalMode = false
 }) {
   const warnings = [];
   let defensivePatchWarning = false;
@@ -22643,7 +22719,7 @@ function scanGuardrailWarnings({
     warnings.push({
       code: "top_heavy",
       severity: "warn",
-      message: `\u5934\u91CD\u811A\u8F7B\u7981\u533A\uFF1A${roleLabel}\u4E0D\u5EFA\u8BAE\u65B0\u589E +${actualDeltaWords} \u8BCD\uFF0C\u4F18\u5148\u4EC5\u5728 Rebuttal \u56DE\u590D\u6216\u5C31\u5730\u6536\u7F29\u52A8\u8BCD\u8FB9\u754C\u3002`
+      message: isRebuttalMode ? `\u5934\u91CD\u811A\u8F7B\u7981\u533A\uFF1A${roleLabel}\u4E0D\u5EFA\u8BAE\u65B0\u589E +${actualDeltaWords} \u8BCD\uFF0C\u4F18\u5148\u4EC5\u5728 Rebuttal \u56DE\u590D\u6216\u5C31\u5730\u6536\u7F29\u52A8\u8BCD\u8FB9\u754C\u3002` : `\u7BC7\u5E45\u62A4\u680F\uFF1A${roleLabel}\u5C5E\u6838\u5FC3\u5C55\u793A\u533A\uFF0C\u4E0D\u5EFA\u8BAE\u51C0\u589E +${actualDeltaWords} \u8BCD\uFF0C\u5EFA\u8BAE\u9009\u62E9\u300C\u4FDD\u6301\u539F\u6587\u300D\u6216\u5C31\u5730\u7CBE\u7B80\u66FF\u6362\u3002`
     });
   }
   const swapRequiredWarning = wordBudgetMode === "strict_zero" && actualDeltaWords > 15 && !hasTrimCandidate;
@@ -22659,7 +22735,7 @@ function scanGuardrailWarnings({
     warnings.push({
       code: "off_axis",
       severity: "info",
-      message: "\u504F\u79BB\u4E3B\u6218\u573A\u9884\u8B66\uFF1A\u5DF2\u9ED8\u8BA4\u9501\u5B9A\u4E3A\u201C\u4EC5\u5728 Rebuttal \u754C\u5B9A\u8303\u56F4\uFF0C\u4E0D\u6539\u4E71\u6B63\u6587\u4E3B\u7EBF\u201D\u3002"
+      message: isRebuttalMode ? "\u504F\u79BB\u4E3B\u6218\u573A\u9884\u8B66\uFF1A\u5DF2\u9ED8\u8BA4\u9501\u5B9A\u4E3A\u201C\u4EC5\u5728 Rebuttal \u754C\u5B9A\u8303\u56F4\uFF0C\u4E0D\u6539\u4E71\u6B63\u6587\u4E3B\u7EBF\u201D\u3002" : "\u4E3B\u7EBF\u4FDD\u62A4\uFF1A\u8BE5\u9879\u504F\u79BB\u6838\u5FC3\u4E3B\u5F20\uFF0C\u5DF2\u9ED8\u8BA4\u5EFA\u8BAE\u300C\u4FDD\u6301\u539F\u6587\u300D\uFF0C\u907F\u514D\u6539\u6563\u6B63\u6587\u4E3B\u7EBF\u3002"
     });
   }
   return {
@@ -22787,6 +22863,7 @@ function createEmptySession(convId) {
     manuscriptTotalWords: 0,
     preflight: null,
     sections: [],
+    texMacros: {},
     coreThesis: {
       claim: "",
       primaryMetric: "",
@@ -22814,7 +22891,7 @@ function computeBalanceMeter(session, venue) {
   let warningCount = 0;
   for (const card of activeCards) {
     const decision = card.decision || "rebuttal_only";
-    if (card.userTouched || decision) decided++;
+    if (card.userTouched) decided++;
     if (card.guardrails?.defensivePatchWarning || card.guardrails?.topHeavyWarning || card.guardrails?.swapRequiredWarning) {
       warningCount++;
     }
@@ -22857,14 +22934,27 @@ function computeBalanceMeter(session, venue) {
     label
   };
 }
-function decisionShortLabel(decision) {
+function decisionShortLabel(decision, isRebuttalMode = false) {
+  if (isRebuttalMode) {
+    switch (decision) {
+      case "edit_body":
+        return "1-\u6539\u6B63\u6587";
+      case "rebuttal_only":
+        return "2-\u4EC5\u56DE\u590D\u5BA1\u7A3F\u4EBA";
+      case "appendix_todo":
+        return "3-\u653E\u9644\u5F55/\u8865\u5B9E\u9A8C";
+      case "ignore":
+      default:
+        return "4-\u5FFD\u7565";
+    }
+  }
   switch (decision) {
     case "edit_body":
-      return "1-\u7B49\u91CF\u6539\u7A3F";
+      return "1-\u4FEE\u6539\u6B63\u6587";
     case "rebuttal_only":
-      return "2-\u4EC5Rebuttal";
+      return "2-\u4FDD\u6301\u539F\u6587";
     case "appendix_todo":
-      return "3-\u9644\u5F55/\u5C40\u9650";
+      return "3-\u8865\u5B9E\u9A8C/\u653E\u9644\u5F55";
     case "ignore":
     default:
       return "4-\u5FFD\u7565";
@@ -22873,14 +22963,19 @@ function decisionShortLabel(decision) {
 function buildLiveContextSummary(session, venue, balance) {
   const cards = [...session.majorItems || [], ...session.polishItems || []];
   if (cards.length === 0) return "";
+  const isRebuttalMode = session.mode === "manuscript" && Boolean(session.reviewerInput?.trim());
+  const isReading = session.mode === "reading";
+  const header = isReading ? `[Paper Arena \u5916\u520A\u7CBE\u8BFB\u6807\u8BB0 \xB7 ${venue.shortLabel}]` : isRebuttalMode ? `[Paper Arena \u5DF2\u62CD\u677F\u5BA1\u7A3F\u7ED3\u8BBA \xB7 ${venue.shortLabel}]` : `[Paper Arena \u81EA\u67E5\u4FEE\u6539\u7ED3\u8BBA \xB7 ${venue.shortLabel}]`;
+  const formatLabel = isRebuttalMode ? "\u8FD4\u4FEE\u683C\u5F0F" : "\u4FEE\u6539\u683C\u5F0F";
   const lines = [
-    `[Paper Arena \u5DF2\u62CD\u677F\u5BA1\u7A3F\u7ED3\u8BBA \xB7 ${venue.shortLabel}]`,
+    header,
     `\u624B\u7A3F: ${session.manuscriptPath || "\u672A\u6307\u5B9A"} | \u6838\u5FC3\u7ACB\u610F: ${session.coreThesis?.claim || "\uFF08\u672A\u9501\u5B9A\uFF09"}`,
-    `\u8FD4\u4FEE\u683C\u5F0F: ${session.revisionStyle === "elsevier_blue" ? "Elsevier \u6807\u84DD (\\textcolor{blue}{...})" : "\u7EAF\u51C0\u6B63\u6587"} | \u51C0\u5B57\u6570: ${balance.netDeltaWords >= 0 ? "+" : ""}${balance.netDeltaWords} / ${balance.maxNetWords} \u8BCD (${balance.label})`,
+    `${formatLabel}: ${session.revisionStyle === "elsevier_blue" ? "Elsevier \u6807\u84DD (\\textcolor{blue}{...})" : "\u7EAF\u51C0\u6B63\u6587"} | \u51C0\u5B57\u6570: ${balance.netDeltaWords >= 0 ? "+" : ""}${balance.netDeltaWords} / ${balance.maxNetWords} \u8BCD (${balance.label})`,
     ...cards.map((c, idx) => {
       const pos = c.location?.found ? `${c.location.relPath}:L${c.location.startLine}` : "\u672A\u5B9A\u4F4D";
       const trimNote = c.decision === "edit_body" && c.useTrimCandidate && c.trimCandidate ? `\uFF08\u540C\u6B65\u5BF9\u51B2\u5220\u51CF ${c.trimCandidate.relPath}:L${c.trimCandidate.startLine} -${c.trimCandidate.wordsSaved}\u8BCD\uFF09` : "";
-      return `${idx + 1}. [${c.bucket.toUpperCase()}][${decisionShortLabel(c.decision)}] ${c.title} @ ${pos}${trimNote}`;
+      const touchTag = c.userTouched ? "[\u5DF2\u786E\u8BA4]" : "[\u9ED8\u8BA4\u5EFA\u8BAE]";
+      return `${idx + 1}. ${touchTag}[${c.bucket.toUpperCase()}][${decisionShortLabel(c.decision, isRebuttalMode)}] ${c.title} @ ${pos}${trimNote}`;
     })
   ];
   return lines.join("\n");
@@ -22925,6 +23020,7 @@ var ArenaStateStore = class {
       conversationId: dstId,
       coreThesis: { ...src.coreThesis || { claim: "", primaryMetric: "", nonGoals: "" } },
       sections: Array.isArray(src.sections) ? [...src.sections] : [],
+      texMacros: src.texMacros && typeof src.texMacros === "object" ? { ...src.texMacros } : {},
       majorItems: Array.isArray(src.majorItems) ? src.majorItems.map((c) => ({ ...c })) : [],
       polishItems: Array.isArray(src.polishItems) ? src.polishItems.map((c) => ({ ...c })) : [],
       nitpicks: Array.isArray(src.nitpicks) ? src.nitpicks.map((n) => ({ ...n })) : [],
@@ -22933,6 +23029,48 @@ var ArenaStateStore = class {
     };
     this.saveSession(cloned);
     return this.getSnapshot(dstId);
+  }
+  /**
+   * 扫描 sessionsDir 中晚于 sinceIsoOrMs 更新的活跃 UUID 会话（用于空白新对话面板自动跟进）。
+   */
+  findRecentActiveSession(sinceIsoOrMs, preferredManuscriptPath = "") {
+    const sinceMs = typeof sinceIsoOrMs === "number" ? sinceIsoOrMs : Date.parse(String(sinceIsoOrMs || ""));
+    if (!Number.isFinite(sinceMs) || sinceMs <= 0) return null;
+    if (!(0, import_node_fs3.existsSync)(this.sessionsDir)) return null;
+    const preferred = String(preferredManuscriptPath || "").trim();
+    const matches = [];
+    try {
+      const files = (0, import_node_fs3.readdirSync)(this.sessionsDir);
+      for (const file of files) {
+        if (!file.endsWith(".json")) continue;
+        const id = file.slice(0, -5);
+        if (!isUuidConversationId(id)) continue;
+        const fullPath = (0, import_node_path3.join)(this.sessionsDir, file);
+        let parsed;
+        try {
+          parsed = JSON.parse((0, import_node_fs3.readFileSync)(fullPath, "utf-8"));
+        } catch {
+          continue;
+        }
+        const updatedMs = Date.parse(String(parsed?.updatedAt || ""));
+        if (!Number.isFinite(updatedMs) || updatedMs <= sinceMs) continue;
+        const cardCount = (Array.isArray(parsed?.majorItems) ? parsed.majorItems.length : 0) + (Array.isArray(parsed?.polishItems) ? parsed.polishItems.length : 0);
+        const hasManuscript = Boolean(String(parsed?.manuscriptPath || "").trim());
+        const hasSummary = Boolean(String(parsed?.summary || "").trim());
+        if (!hasManuscript && cardCount === 0 && !hasSummary) continue;
+        const sameManuscript = Boolean(preferred && parsed?.manuscriptPath === preferred);
+        matches.push({ id, updatedMs, sameManuscript, cardCount });
+      }
+    } catch {
+      return null;
+    }
+    if (matches.length === 0) return null;
+    matches.sort((a, b) => {
+      if (a.sameManuscript !== b.sameManuscript) return a.sameManuscript ? -1 : 1;
+      if (a.cardCount > 0 !== b.cardCount > 0) return a.cardCount > 0 ? -1 : 1;
+      return b.updatedMs - a.updatedMs;
+    });
+    return matches[0].id;
   }
   getSnapshot(convId) {
     const session = this.loadSession(convId);
@@ -22968,27 +23106,36 @@ function getAppHtmlPath() {
   }
   return (0, import_node_path4.join)(getRootDir(), "dist", "app.html");
 }
+var DRAFT_HYDRATE_MAX_AGE_MS = 30 * 60 * 1e3;
 function pickConvId(args, extra) {
-  const candidate = String(
-    args?.conversationId || extra?._meta?.["antigravity.google/conversation_id"] || process.env.PAPER_ARENA_CONVERSATION_ID || ""
-  ).trim();
-  if (!candidate) return "workspace_draft";
+  const argId = String(args?.conversationId || "").trim();
+  const metaId = String(extra?._meta?.["antigravity.google/conversation_id"] || "").trim();
+  const envId = String(process.env.PAPER_ARENA_CONVERSATION_ID || "").trim();
+  const explicitNonDraft = argId && argId !== "workspace_draft" ? argId : "";
+  const candidate = explicitNonDraft || metaId || envId || argId;
+  if (!candidate || candidate === "workspace_draft") return "workspace_draft";
   if (isUuidConversationId(candidate)) {
     return resolveRootConversationId(candidate, resolveBrainDir());
   }
   return sanitizeSessionId(candidate);
 }
 function hydrateFromDraftIfNeeded(store, session, convId) {
-  if (convId === "workspace_draft" || session.manuscriptPath?.trim()) return session;
+  if (convId === "workspace_draft") return session;
+  const hasAnyState = Boolean(session.manuscriptPath?.trim()) || Boolean(session.reviewerInput?.trim()) || (session.majorItems?.length || 0) + (session.polishItems?.length || 0) > 0;
+  if (hasAnyState) return session;
   const draftPath = store.getSessionPath("workspace_draft");
   if (!(0, import_node_fs4.existsSync)(draftPath)) return session;
   const draft = store.loadSession("workspace_draft");
-  if (!draft.manuscriptPath?.trim()) return session;
+  const draftUpdatedMs = Date.parse(String(draft.updatedAt || ""));
+  const isFresh = Number.isFinite(draftUpdatedMs) && Date.now() - draftUpdatedMs <= DRAFT_HYDRATE_MAX_AGE_MS;
+  const draftHasUseful = Boolean(draft.manuscriptPath?.trim()) || Boolean(draft.reviewerInput?.trim()) || Boolean(draft.coreThesis?.claim?.trim());
+  if (!isFresh || !draftHasUseful) return session;
   const merged = {
     ...draft,
     conversationId: convId,
     coreThesis: { ...draft.coreThesis || { claim: "", primaryMetric: "", nonGoals: "" } },
     sections: Array.isArray(draft.sections) ? [...draft.sections] : [],
+    texMacros: draft.texMacros && typeof draft.texMacros === "object" ? { ...draft.texMacros } : {},
     majorItems: Array.isArray(draft.majorItems) ? draft.majorItems.map((c) => ({ ...c })) : [],
     polishItems: Array.isArray(draft.polishItems) ? draft.polishItems.map((c) => ({ ...c })) : [],
     nitpicks: Array.isArray(draft.nitpicks) ? draft.nitpicks.map((n) => ({ ...n })) : [],
@@ -22998,24 +23145,30 @@ function hydrateFromDraftIfNeeded(store, session, convId) {
   store.saveSession(merged);
   return merged;
 }
+function isRebuttalSession(session) {
+  return session?.mode === "manuscript" && Boolean(session?.reviewerInput?.trim());
+}
 function summarizeArena(snap) {
   const s = snap.session;
   const v = snap.activeVenue;
   const b = snap.balance;
+  const isRebuttal = isRebuttalSession(s);
   if (!s.manuscriptPath && s.majorItems.length === 0 && s.polishItems.length === 0) {
     return `Paper Arena \u5DF2\u5C31\u7EEA\uFF08\u5F53\u524D\u671F\u520A\u900F\u955C\uFF1A${v.shortLabel} \xB7 ${v.categoryLabel || ""}\uFF09\u3002\u8BF7\u5148\u52A0\u8F7D .tex / .md / .pdf \u624B\u7A3F\u3002`;
   }
+  const modeLabel = s.mode === "reading" ? "\u5916\u520A\u7CBE\u8BFB" : isRebuttal ? "\u5BA1\u7A3F\u8FD4\u4FEE" : "\u6295\u7A3F\u524D\u81EA\u67E5";
+  const keepLabel = isRebuttal ? "\u4EC5\u56DE\u590D\u5BA1\u7A3F\u4EBA" : "\u4FDD\u6301\u539F\u6587";
   const base = [
-    `Paper Arena [${s.mode === "reading" ? "\u5916\u520A\u7CBE\u8BFB" : "\u624B\u7A3F\u653B\u9632"}] \xB7 \u671F\u520A\u900F\u955C\uFF1A${v.shortLabel} (${v.peerReviewBadge || ""})`,
+    `Paper Arena [${modeLabel}] \xB7 \u671F\u520A\u900F\u955C\uFF1A${v.shortLabel} (${v.peerReviewBadge || ""})`,
     s.manuscriptPath ? `\u624B\u7A3F\uFF1A${s.manuscriptPath}\uFF08\u51C0\u6563\u6587\u7EA6 ${s.manuscriptTotalWords} \u8BCD\uFF09` : "\u624B\u7A3F\uFF1A\u672A\u6307\u5B9A",
-    `\u5361\u7247\uFF1AMajor ${s.majorItems.length}/3 \xB7 Polish ${s.polishItems.length}/3 \xB7 Nitpicks ${s.nitpicks.length}`,
-    `\u81A8\u80C0\u5747\u8861\u4EEA\uFF1A\u6B63\u6587\u4FEE\u6539 ${b.editBodyCount} \u5904\uFF08\u51C0\u53D8\u5316 ${b.netDeltaWords >= 0 ? "+" : ""}${b.netDeltaWords} \u8BCD / \u9884\u7B97 ${b.maxNetWords} \u8BCD\uFF0C${b.label}\uFF09\xB7 \u4EC5 Rebuttal ${b.rebuttalOnlyCount} \u5904`
+    isRebuttal ? `\u5361\u7247\uFF1AMajor ${s.majorItems.length}/3 \xB7 Polish ${s.polishItems.length}/3 \xB7 Nitpicks ${s.nitpicks.length}` : `\u6E05\u5355\uFF1A\u5FC5\u6539\u9879 ${s.majorItems.length}/3 \xB7 \u4F18\u5316\u9879 ${s.polishItems.length}/3 \xB7 \u6B21\u8981\u7EC6\u8282 ${s.nitpicks.length}`,
+    `\u81A8\u80C0\u5747\u8861\u4EEA\uFF1A\u8BA1\u5212\u6539\u6B63\u6587 ${b.editBodyCount} \u5904\uFF08\u51C0\u53D8\u5316 ${b.netDeltaWords >= 0 ? "+" : ""}${b.netDeltaWords} \u8BCD / \u9884\u7B97 ${b.maxNetWords} \u8BCD\uFF0C${b.label}\uFF09\xB7 ${keepLabel} ${b.rebuttalOnlyCount} \u5904 \xB7 \u5DF2\u786E\u8BA4 ${b.decided}/${b.total}`
   ];
   const liveCtx = snap.contextSyncSummary || buildLiveContextSummary(s, v, b);
   if (liveCtx) {
     const decisionLines = liveCtx.split("\n").slice(3);
     if (decisionLines.length > 0) {
-      base.push("\u5F53\u524D\u62CD\u677F\u72B6\u6001\uFF1A", ...decisionLines);
+      base.push(isRebuttal ? "\u5F53\u524D\u62CD\u677F\u72B6\u6001\uFF1A" : "\u5F53\u524D\u786E\u8BA4\u72B6\u6001\uFF1A", ...decisionLines);
     }
   }
   return base.join("\n");
@@ -23032,7 +23185,7 @@ var ReviewCardInputSchema = external_exports.object({
   critique: external_exports.string().min(1).max(800).describe("\u7CBE\u786E\u8D28\u7591\u70B9\u6216\u7CBE\u8BFB\u6D1E\u5BDF"),
   verbatimQuote: external_exports.string().min(1).describe("\u539F\u6587\u7CBE\u786E\u5F15\u7528\u7247\u6BB5\uFF08\u670D\u52A1\u7AEF\u5C06\u6838\u9A8C\u5B58\u5728\u6027\u4E0E\u884C\u53F7\uFF09"),
   proposedRewrite: external_exports.string().default("").describe("\u6700\u5C0F\u66FF\u6362\u6539\u7A3F\u8349\u7A3F\uFF08\u53EF\u9009\uFF0C\u7559\u7A7A\u8868\u793A\u4EC5\u5728 Rebuttal \u56DE\u590D\uFF09"),
-  rebuttalDraft: external_exports.string().default("").describe("\u793C\u8C8C\u3001\u575A\u5B9A\u4E14\u4E0D\u5351\u4E0D\u4EA2\u7684 Rebuttal \u56DE\u590D\u8349\u7A3F"),
+  rebuttalDraft: external_exports.string().default("").describe("\u81EA\u67E5\u6A21\u5F0F\u4E0B\u586B\u5199\u300C\u82E5\u4FDD\u7559\u539F\u6587\u65F6\u7684\u7406\u7531\u6216\u5907\u5FD8\u8BF4\u660E\u300D\uFF08\u9762\u5411\u4F5C\u8005\uFF0C\u7981\u6B62\u5199\u611F\u8C22\u5BA1\u7A3F\u4EBA\u5957\u8BDD\uFF09\uFF1B\u4EC5\u5728\u7528\u6237\u7C98\u8D34\u5BA1\u7A3F\u4FE1\u7684\u8FD4\u4FEE\u6A21\u5F0F\u4E0B\u586B\u5199\u793C\u8C8C\u575A\u5B9A\u7684 Rebuttal \u56DE\u590D\u8349\u7A3F"),
   suggestedDecision: DecisionEnum.optional().describe("\u5EFA\u8BAE\u9ED8\u8BA4\u5206\u6D41\u51B3\u7B56"),
   thesisImpact: external_exports.enum(["core_aligned", "minor_clarification", "off_axis_warning"]).default("core_aligned").describe("\u4E0E\u6838\u5FC3\u7ACB\u610F\u4E3B\u6218\u573A\u7684\u5173\u7CFB"),
   trimCandidate: TrimCandidateSchema.optional().describe("\u5BF9\u51B2\u5220\u51CF\u5019\u9009\uFF08\u4E25\u82DB\u7248\u9762\u6216\u9700\u8865\u5B9E\u9A8C\u7EC6\u8282\u65F6\u914D\u5BF9\uFF09")
@@ -23043,7 +23196,7 @@ var NitpickSchema = external_exports.object({
   detail: external_exports.string().max(400).default(""),
   location: external_exports.string().max(120).default("")
 });
-function buildCardRecord(raw, bucket, idx, manuscript, venue) {
+function buildCardRecord(raw, bucket, idx, manuscript, venue, isRebuttalMode = false) {
   const id = raw.id || `${bucket}_${idx + 1}`;
   const loc = manuscript ? locateQuoteInManuscript(manuscript, raw.verbatimQuote) : {
     found: false,
@@ -23080,7 +23233,8 @@ function buildCardRecord(raw, bucket, idx, manuscript, venue) {
     actualDeltaWords,
     wordBudgetMode: venue.wordBudgetMode,
     hasTrimCandidate: Boolean(trimCandidate),
-    thesisImpact: raw.thesisImpact
+    thesisImpact: raw.thesisImpact,
+    isRebuttalMode
   });
   let decision = raw.suggestedDecision || (hasRewrite ? "edit_body" : "rebuttal_only");
   if (guardrails.offAxisWarning || guardrails.topHeavyWarning) {
@@ -23119,56 +23273,90 @@ function buildCardRecord(raw, bucket, idx, manuscript, venue) {
     userTouched: false
   };
 }
-function decisionLabel(decision) {
+function decisionLabel(decision, isRebuttalMode = false) {
+  if (isRebuttalMode) {
+    switch (decision) {
+      case "edit_body":
+        return "\u2702\uFE0F \u6539\u6B63\u6587\uFF08\u6700\u5C0F\u66FF\u6362\uFF09";
+      case "rebuttal_only":
+        return "\u{1F6E1}\uFE0F \u4EC5\u56DE\u590D\u5BA1\u7A3F\u4EBA\uFF08\u4E0D\u78B0\u6B63\u6587\uFF09";
+      case "appendix_todo":
+        return "\u{1F9EA} \u653E\u9644\u5F55 / \u8865\u5B9E\u9A8C";
+      case "ignore":
+      default:
+        return "\u{1F5D1}\uFE0F \u5FFD\u7565";
+    }
+  }
   switch (decision) {
     case "edit_body":
-      return "\u2702\uFE0F \u7B49\u91CF\u66FF\u6362\u6B63\u6587";
+      return "\u2702\uFE0F \u4FEE\u6539\u6B63\u6587\uFF08\u6700\u5C0F\u66FF\u6362\uFF09";
     case "rebuttal_only":
-      return "\u{1F6E1}\uFE0F \u4EC5 Rebuttal \u56DE\u590D\uFF08\u4E0D\u78B0\u6B63\u6587\uFF09";
+      return "\u{1F6E1}\uFE0F \u4FDD\u6301\u539F\u6587\uFF08\u4E0D\u52A8\u6B63\u6587\uFF09";
     case "appendix_todo":
-      return "\u{1F9EA} \u9644\u5F55 / \u5F85\u8865\u5B9E\u9A8C";
+      return "\u{1F9EA} \u8865\u5B9E\u9A8C / \u653E\u9644\u5F55";
     case "ignore":
     default:
       return "\u{1F5D1}\uFE0F \u5FFD\u7565";
   }
 }
 function buildRebuttalMarkdown(session, venue, balance) {
+  const isRebuttalMode = isRebuttalSession(session);
   const cards = [...session.majorItems, ...session.polishItems];
-  const lines = [
+  const lines = isRebuttalMode ? [
     `# Point-by-Point Rebuttal \u5BF9\u7167\u77E9\u9635`,
     "",
     `- **\u76EE\u6807\u671F\u520A\u900F\u955C**\uFF1A${venue.name}`,
     `- **\u624B\u7A3F\u6587\u4EF6**\uFF1A\`${session.manuscriptPath || "\u672A\u6307\u5B9A"}\`\uFF08${session.manuscriptFormat || "tex"} \xB7 \u51C0\u6563\u6587\u7EA6 ${session.manuscriptTotalWords} \u8BCD\uFF09`,
     `- **\u6838\u5FC3\u7ACB\u610F\u951A\u70B9**\uFF1A${session.coreThesis?.claim || "\uFF08\u672A\u9501\u5B9A\uFF09"}`,
     `- **\u8FD4\u4FEE\u6807\u8BB0\u98CE\u683C**\uFF1A${session.revisionStyle === "elsevier_blue" ? "Elsevier \u6807\u84DD\u6A21\u5F0F\uFF08\\textcolor{blue}{...}\uFF09" : "\u7EAF\u51C0\u6B63\u6587\u6A21\u5F0F"}`,
-    `- **\u81A8\u80C0\u5747\u8861\u4EEA**\uFF1A\u6B63\u6587\u4FEE\u6539 **${balance.editBodyCount}** \u5904\uFF08\u51C0\u53D8\u5316 **${balance.netDeltaWords >= 0 ? "+" : ""}${balance.netDeltaWords}** \u8BCD / \u9884\u7B97 ${balance.maxNetWords} \u8BCD\uFF0C${balance.label}\uFF09 \xB7 \u4EC5 Rebuttal **${balance.rebuttalOnlyCount}** \u5904 \xB7 \u9644\u5F55/\u5F85\u8865 **${balance.appendixCount}** \u5904`,
+    `- **\u81A8\u80C0\u5747\u8861\u4EEA**\uFF1A\u6B63\u6587\u4FEE\u6539 **${balance.editBodyCount}** \u5904\uFF08\u51C0\u53D8\u5316 **${balance.netDeltaWords >= 0 ? "+" : ""}${balance.netDeltaWords}** \u8BCD / \u9884\u7B97 ${balance.maxNetWords} \u8BCD\uFF0C${balance.label}\uFF09 \xB7 \u4EC5\u56DE\u590D\u5BA1\u7A3F\u4EBA **${balance.rebuttalOnlyCount}** \u5904 \xB7 \u9644\u5F55/\u5F85\u8865 **${balance.appendixCount}** \u5904`,
     "",
     "## \u51B3\u7B56\u603B\u89C8\u77E9\u9635",
     "",
     "| # | \u7EA7\u522B | \u4F4D\u7F6E | \u8D28\u7591\u6458\u8981 | \u5904\u7F6E\u7B56\u7565 | \u51C0\u5B57\u6570\u53D8\u5316 |",
     "| --- | --- | --- | --- | --- | --- |"
+  ] : [
+    `# \u8BBA\u6587\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u6E05\u5355`,
+    "",
+    `- **\u76EE\u6807\u671F\u520A\u900F\u955C**\uFF1A${venue.name}`,
+    `- **\u624B\u7A3F\u6587\u4EF6**\uFF1A\`${session.manuscriptPath || "\u672A\u6307\u5B9A"}\`\uFF08${session.manuscriptFormat || "tex"} \xB7 \u51C0\u6563\u6587\u7EA6 ${session.manuscriptTotalWords} \u8BCD\uFF09`,
+    `- **\u6838\u5FC3\u7ACB\u610F\u951A\u70B9**\uFF1A${session.coreThesis?.claim || "\uFF08\u672A\u9501\u5B9A\uFF09"}`,
+    `- **\u4FEE\u6539\u6807\u8BB0\u98CE\u683C**\uFF1A${session.revisionStyle === "elsevier_blue" ? "Elsevier \u6807\u84DD\u6A21\u5F0F\uFF08\\textcolor{blue}{...}\uFF09" : "\u7EAF\u51C0\u6B63\u6587\u6A21\u5F0F"}`,
+    `- **\u7BC7\u5E45\u63A7\u5236\u7EDF\u8BA1**\uFF1A\u8BA1\u5212\u4FEE\u6539\u6B63\u6587 **${balance.editBodyCount}** \u5904\uFF08\u51C0\u53D8\u5316 **${balance.netDeltaWords >= 0 ? "+" : ""}${balance.netDeltaWords}** \u8BCD / \u9884\u7B97 ${balance.maxNetWords} \u8BCD\uFF0C${balance.label}\uFF09 \xB7 \u4FDD\u6301\u539F\u6587 **${balance.rebuttalOnlyCount}** \u5904 \xB7 \u8865\u5B9E\u9A8C/\u653E\u9644\u5F55 **${balance.appendixCount}** \u5904`,
+    "",
+    "## \u5904\u7406\u65B9\u6848\u603B\u89C8",
+    "",
+    "| # | \u4F18\u5148\u7EA7 | \u4F4D\u7F6E | \u95EE\u9898\u6458\u8981 | \u5904\u7406\u65B9\u6848 | \u51C0\u5B57\u6570\u53D8\u5316 |",
+    "| --- | --- | --- | --- | --- | --- |"
   ];
   cards.forEach((c, idx) => {
     const pos = c.location?.found ? `\`${c.location.relPath}:${c.location.startLine}\`` : "\u672A\u951A\u5B9A";
     const delta = c.decision === "edit_body" ? `${c.actualDeltaWords - (c.useTrimCandidate && c.trimCandidate ? c.trimCandidate.wordsSaved : 0) >= 0 ? "+" : ""}${c.actualDeltaWords - (c.useTrimCandidate && c.trimCandidate ? c.trimCandidate.wordsSaved : 0)} \u8BCD` : "0 \u8BCD";
-    lines.push(`| ${idx + 1} | ${c.bucket === "major" ? "Major" : "Polish"} | ${pos} | ${c.title.replace(/\|/g, "/")} | ${decisionLabel(c.decision)} | ${delta} |`);
+    const tier = isRebuttalMode ? c.bucket === "major" ? "Major" : "Polish" : c.bucket === "major" ? "\u5FC5\u6539\u9879" : "\u4F18\u5316\u9879";
+    lines.push(`| ${idx + 1} | ${tier} | ${pos} | ${c.title.replace(/\|/g, "/")} | ${decisionLabel(c.decision, isRebuttalMode)} | ${delta} |`);
   });
-  lines.push("", "## \u9010\u6761\u56DE\u590D\u4E0E\u6700\u5C0F\u4FEE\u8BA2\u660E\u7EC6", "");
+  lines.push("", isRebuttalMode ? "## \u9010\u6761\u56DE\u590D\u4E0E\u6700\u5C0F\u4FEE\u8BA2\u660E\u7EC6" : "## \u9010\u6761\u8BCA\u65AD\u4E0E\u4FEE\u6539\u5EFA\u8BAE\u660E\u7EC6", "");
   cards.forEach((c, idx) => {
     const pos = c.location?.found ? `${c.location.relPath}:${c.location.startLine}-${c.location.endLine}` : "\u5168\u6587";
-    lines.push(`### ${idx + 1}. [${c.bucket === "major" ? "Major" : "Polish"}] ${c.title}`);
-    lines.push(`- **\u7B56\u7565**\uFF1A${decisionLabel(c.decision)}`);
+    const tier = isRebuttalMode ? c.bucket === "major" ? "Major" : "Polish" : c.bucket === "major" ? "\u5FC5\u6539\u9879" : "\u4F18\u5316\u9879";
+    lines.push(`### ${idx + 1}. [${tier}] ${c.title}`);
+    lines.push(`- **${isRebuttalMode ? "\u7B56\u7565" : "\u5904\u7406\u65B9\u6848"}**\uFF1A${decisionLabel(c.decision, isRebuttalMode)}`);
     lines.push(`- **\u5B9A\u4F4D**\uFF1A\`${pos}\`\uFF08\u7AE0\u8282\u89D2\u8272\uFF1A\`${c.location?.sectionRole || "body"}\`\uFF09`);
-    lines.push(`- **\u5BA1\u7A3F\u8D28\u7591**\uFF1A${c.critique}`);
+    lines.push(`- **${isRebuttalMode ? "\u5BA1\u7A3F\u8D28\u7591" : "\u95EE\u9898\u8BCA\u65AD"}**\uFF1A${c.critique}`);
     if (c.rebuttalDraft) {
-      lines.push("", "**Response to Reviewer:**", "", `> ${c.rebuttalDraft.replace(/\n/g, "\n> ")}`);
+      lines.push(
+        "",
+        isRebuttalMode ? "**Response to Reviewer:**" : "**\u4FDD\u7559\u7406\u7531 / \u5907\u5FD8\u8BF4\u660E\uFF1A**",
+        "",
+        `> ${c.rebuttalDraft.replace(/\n/g, "\n> ")}`
+      );
     }
     if (c.decision === "edit_body" && c.proposedRewrite) {
       const renderedAfter = session.revisionStyle === "elsevier_blue" ? `\\textcolor{blue}{${c.proposedRewrite}}` : c.proposedRewrite;
       lines.push("", "**\u4FEE\u6539\u524D\u539F\u6587\uFF1A**", "```latex", c.verbatimQuote, "```");
-      lines.push("**\u6700\u5C0F\u66FF\u6362\u7A3F\uFF1A**", "```latex", renderedAfter, "```");
+      lines.push(isRebuttalMode ? "**\u6700\u5C0F\u66FF\u6362\u7A3F\uFF1A**" : "**\u5EFA\u8BAE\u4FEE\u6539\uFF1A**", "```latex", renderedAfter, "```");
       if (c.useTrimCandidate && c.trimCandidate) {
-        lines.push(`**\u5BF9\u51B2\u5220\u51CF\u9879\uFF08\u7701\u53BB ${c.trimCandidate.wordsSaved} \u8BCD\uFF0C\`${c.trimCandidate.relPath}:${c.trimCandidate.startLine}\`\uFF09\uFF1A**`, "```latex", c.trimCandidate.verbatimQuote, "```");
+        lines.push(`**\u540C\u6B65\u5220\u51CF\u5197\u4F59\u53E5\uFF08\u7701\u53BB ${c.trimCandidate.wordsSaved} \u8BCD\uFF0C\`${c.trimCandidate.relPath}:${c.trimCandidate.startLine}\`\uFF09\uFF1A**`, "```latex", c.trimCandidate.verbatimQuote, "```");
       }
     }
     lines.push("");
@@ -23216,17 +23404,18 @@ function buildReadingOutlineMarkdown(session, venue) {
   return lines.join("\n");
 }
 function buildEditInstructionPayload(session, venue) {
+  const isRebuttalMode = isRebuttalSession(session);
   const edits = [...session.majorItems, ...session.polishItems].filter(
     (c) => c.decision === "edit_body" && c.proposedRewrite.trim()
   );
   if (edits.length === 0) {
-    return "\u5F53\u524D\u6CA1\u6709\u52FE\u9009\u300C\u7B49\u91CF\u66FF\u6362\u6B63\u6587\u300D\u7684\u5361\u7247\uFF0C\u65E0\u9700\u6539\u52A8 .tex \u539F\u6587\u3002";
+    return `\u5F53\u524D\u6CA1\u6709\u9009\u62E9\u300C${isRebuttalMode ? "\u6539\u6B63\u6587" : "\u4FEE\u6539\u6B63\u6587"}\u300D\u7684\u6761\u76EE\uFF0C\u65E0\u9700\u6539\u52A8 .tex \u539F\u6587\u3002`;
   }
   const styleHint = session.revisionStyle === "elsevier_blue" ? "\u8BF7\u4F7F\u7528 Elsevier \u8FD4\u4FEE\u6807\u84DD\u683C\u5F0F `\\textcolor{blue}{...}` \u5305\u88F9\u4FEE\u6539\u540E\u65B0\u589E\u6216\u8C03\u6574\u7684\u6838\u5FC3\u7247\u6BB5\u3002" : "\u8BF7\u4FDD\u6301\u7EAF\u51C0\u6B63\u6587\u683C\u5F0F\uFF0C\u4E0D\u6DFB\u52A0\u989C\u8272\u6807\u8BB0\u3002";
   const blocks = edits.map((c, idx) => {
     const loc = c.location?.found ? `${c.location.absPath || c.location.relPath} (L${c.location.startLine}-L${c.location.endLine})` : "\u8BF7\u5728\u624B\u7A3F\u4E2D\u6838\u5BF9\u4F4D\u7F6E";
     const trimBlock = c.useTrimCandidate && c.trimCandidate ? `
-  - \u540C\u6B65\u5BF9\u51B2\u5220\u51CF\uFF08${c.trimCandidate.relPath}:L${c.trimCandidate.startLine}\uFF09\uFF1A\`${c.trimCandidate.verbatimQuote}\`` : "";
+  - \u540C\u6B65\u5220\u51CF\u5197\u4F59\u53E5\uFF08${c.trimCandidate.relPath}:L${c.trimCandidate.startLine}\uFF09\uFF1A\`${c.trimCandidate.verbatimQuote}\`` : "";
     return [
       `${idx + 1}. **${c.title}** \u2014 \u76EE\u6807\u6587\u4EF6\uFF1A\`${loc}\``,
       `  - \u539F\u6587\u7247\u6BB5\uFF1A\`${c.verbatimQuote}\``,
@@ -23234,7 +23423,7 @@ function buildEditInstructionPayload(session, venue) {
     ].join("\n");
   });
   return [
-    `\u8BF7\u6839\u636E\u6211\u5728 Paper Arena \u62CD\u677F\u7684\u6700\u5C0F\u4FEE\u6539\u65B9\u6848\uFF0C\u4F7F\u7528 \`edit_file\` \u5BF9\u624B\u7A3F\u8FDB\u884C\u7CBE\u51C6\u5C40\u90E8\u4FEE\u6539\uFF08\u5207\u52FF\u6269\u5927\u91CD\u5199\u8303\u56F4\uFF0C\u4EE5\u4FBF\u6211\u901A\u8FC7\u539F\u751F\u7EA2\u7EFF Diff \u9010\u5904\u786E\u8BA4\uFF09\uFF1A`,
+    `\u8BF7\u6839\u636E\u6211\u5728 Paper Arena \u786E\u8BA4\u7684\u6700\u5C0F\u4FEE\u6539\u65B9\u6848\uFF0C\u4F7F\u7528 \`edit_file\` \u5BF9\u624B\u7A3F\u8FDB\u884C\u7CBE\u51C6\u5C40\u90E8\u4FEE\u6539\uFF08\u5207\u52FF\u6269\u5927\u91CD\u5199\u8303\u56F4\uFF0C\u4EE5\u4FBF\u6211\u901A\u8FC7\u539F\u751F\u7EA2\u7EFF Diff \u9010\u5904\u786E\u8BA4\uFF09\uFF1A`,
     `- \u671F\u520A\u900F\u955C\uFF1A${venue.shortLabel}`,
     `- \u6807\u8BB0\u89C4\u8303\uFF1A${styleHint}`,
     "",
@@ -23294,6 +23483,7 @@ function createPaperArenaServer(dataDir = resolveDataDir()) {
     },
     async (args = {}, extra) => {
       const convId = pickConvId(args, extra);
+      hydrateFromDraftIfNeeded(store, store.loadSession(convId), convId);
       const snap = store.getSnapshot(convId);
       return {
         content: [{ type: "text", text: summarizeArena(snap) }],
@@ -23360,6 +23550,7 @@ function createPaperArenaServer(dataDir = resolveDataDir()) {
           session.manuscriptTotalWords = ms.totalWords;
           session.preflight = ms.preflight;
           session.sections = ms.sections;
+          session.texMacros = ms.texMacros || {};
           if (!args.venueId && !args.customVenueProfile && ms.preflight?.detectionConfidence === "high") {
             session.venueId = ms.preflight.detectedVenueId;
             const detectedVenue = getVenueById(dataDir, session.venueId);
@@ -23446,9 +23637,10 @@ function createPaperArenaServer(dataDir = resolveDataDir()) {
           };
         }
       }
+      const isRebuttal = isRebuttalSession(session);
       session.summary = args.summary || "";
-      session.majorItems = args.majorItems.map((item, i) => buildCardRecord(item, "major", i, manuscript, venue));
-      session.polishItems = args.polishItems.map((item, i) => buildCardRecord(item, "polish", i, manuscript, venue));
+      session.majorItems = args.majorItems.map((item, i) => buildCardRecord(item, "major", i, manuscript, venue, isRebuttal));
+      session.polishItems = args.polishItems.map((item, i) => buildCardRecord(item, "polish", i, manuscript, venue, isRebuttal));
       session.nitpicks = (args.nitpicks || []).map((n, i) => ({
         id: n.id || `nit_${i + 1}`,
         title: n.title,
@@ -23517,13 +23709,28 @@ ${markdown}` : markdown
     "app_get_state",
     {
       title: "\u8BFB\u53D6 Paper Arena \u5F53\u524D\u72B6\u6001",
-      inputSchema: { conversationId: external_exports.string().optional() },
+      inputSchema: {
+        conversationId: external_exports.string().optional(),
+        panelBootedAt: external_exports.string().optional().describe("\u53EF\u9009\uFF1A\u524D\u7AEF\u9762\u677F\u6302\u8F7D\u65F6\u95F4\u6233\uFF1B\u672A\u7ED1\u5B9A\u771F\u5B9E UUID \u65F6\u7528\u4E8E\u81EA\u52A8\u8DDF\u8FDB\u8BE5\u65F6\u95F4\u70B9\u540E\u6D3B\u8DC3\u7684\u65B0\u4F1A\u8BDD")
+      },
       _meta: { ui: { visibility: ["app"] } }
     },
     async (args = {}, extra) => {
-      const convId = pickConvId(args, extra);
+      let convId = pickConvId(args, extra);
+      let autoFollowed = false;
+      if (convId === "workspace_draft" && args?.panelBootedAt) {
+        const draft = store.loadSession("workspace_draft");
+        const followedId = store.findRecentActiveSession(args.panelBootedAt, draft.manuscriptPath);
+        if (followedId) {
+          convId = followedId;
+          autoFollowed = true;
+        }
+      }
       const snap = store.getSnapshot(convId);
-      return { content: [{ type: "text", text: "ok" }], structuredContent: snap };
+      return {
+        content: [{ type: "text", text: "ok" }],
+        structuredContent: autoFollowed ? { ...snap, autoFollowed: true } : snap
+      };
     }
   );
   server.registerTool(
@@ -23583,6 +23790,7 @@ ${markdown}` : markdown
         session.manuscriptTotalWords = ms.totalWords;
         session.preflight = ms.preflight;
         session.sections = ms.sections;
+        session.texMacros = ms.texMacros || {};
         if (ms.preflight?.detectionConfidence === "high") {
           session.venueId = ms.preflight.detectedVenueId;
           const v = getVenueById(dataDir, session.venueId);
@@ -23625,6 +23833,7 @@ ${markdown}` : markdown
         session.manuscriptTotalWords = ms.totalWords;
         session.preflight = ms.preflight;
         session.sections = ms.sections;
+        session.texMacros = ms.texMacros || {};
         store.saveSession(session);
         return {
           content: [{ type: "text", text: "ok" }],
@@ -23660,9 +23869,18 @@ ${markdown}` : markdown
       const convId = pickConvId(args, extra);
       const session = store.loadSession(convId);
       if (args.mode) session.mode = args.mode;
+      const venue = getVenueById(dataDir, session.venueId);
+      let shouldRecheck = false;
       if (args.venueId) {
         session.venueId = args.venueId;
-        const venue = getVenueById(dataDir, args.venueId);
+        shouldRecheck = true;
+      }
+      if (typeof args.reviewerInput === "string" && args.reviewerInput !== session.reviewerInput) {
+        session.reviewerInput = args.reviewerInput;
+        shouldRecheck = true;
+      }
+      if (shouldRecheck) {
+        const isRebuttal = isRebuttalSession(session);
         const recheck = (list) => list.map((c) => ({
           ...c,
           guardrails: scanGuardrailWarnings({
@@ -23671,7 +23889,8 @@ ${markdown}` : markdown
             actualDeltaWords: c.actualDeltaWords,
             wordBudgetMode: venue.wordBudgetMode,
             hasTrimCandidate: Boolean(c.trimCandidate && c.useTrimCandidate),
-            thesisImpact: c.thesisImpact
+            thesisImpact: c.thesisImpact,
+            isRebuttalMode: isRebuttal
           })
         }));
         session.majorItems = recheck(session.majorItems);
@@ -23679,7 +23898,6 @@ ${markdown}` : markdown
       }
       if (args.revisionStyle) session.revisionStyle = args.revisionStyle;
       if (args.coreThesis) session.coreThesis = args.coreThesis;
-      if (typeof args.reviewerInput === "string") session.reviewerInput = args.reviewerInput;
       store.saveSession(session);
       return { content: [{ type: "text", text: "ok" }], structuredContent: store.getSnapshot(convId) };
     }
@@ -23722,12 +23940,31 @@ ${markdown}` : markdown
           actualDeltaWords: next.actualDeltaWords,
           wordBudgetMode: venue.wordBudgetMode,
           hasTrimCandidate: Boolean(next.trimCandidate && next.useTrimCandidate),
-          thesisImpact: next.thesisImpact
+          thesisImpact: next.thesisImpact,
+          isRebuttalMode: isRebuttalSession(session)
         });
         return next;
       };
       session.majorItems = session.majorItems.map(updateOne);
       session.polishItems = session.polishItems.map(updateOne);
+      store.saveSession(session);
+      return { content: [{ type: "text", text: "ok" }], structuredContent: store.getSnapshot(convId) };
+    }
+  );
+  server.registerTool(
+    "app_confirm_all_decisions",
+    {
+      title: "\u4E00\u952E\u91C7\u7EB3\u5F53\u524D\u5168\u90E8\u9ED8\u8BA4\u5EFA\u8BAE\u5E76\u6807\u8BB0\u5DF2\u786E\u8BA4",
+      inputSchema: {
+        conversationId: external_exports.string().optional()
+      },
+      _meta: { ui: { visibility: ["app"] } }
+    },
+    async (args = {}, extra) => {
+      const convId = pickConvId(args, extra);
+      const session = store.loadSession(convId);
+      session.majorItems = (session.majorItems || []).map((c) => ({ ...c, userTouched: true }));
+      session.polishItems = (session.polishItems || []).map((c) => ({ ...c, userTouched: true }));
       store.saveSession(session);
       return { content: [{ type: "text", text: "ok" }], structuredContent: store.getSnapshot(convId) };
     }
@@ -23788,6 +24025,7 @@ ${markdown}` : markdown
             session.manuscriptTotalWords = ms.totalWords;
             session.preflight = ms.preflight;
             session.sections = ms.sections;
+            session.texMacros = ms.texMacros || {};
             store.saveSession(session);
           } catch {
           }
@@ -23800,42 +24038,44 @@ ${markdown}` : markdown
           const accepted = prevCards.filter((c) => c.decision === "edit_body");
           const lockedOut = prevCards.filter((c) => c.decision === "rebuttal_only" || c.decision === "ignore");
           const appendixTodo = prevCards.filter((c) => c.decision === "appendix_todo");
-          prompt = `\u8BF7\u91CD\u8BFB\u78C1\u76D8\u6700\u65B0\u4FEE\u6539\u540E\u7684 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6267\u884C Paper Arena \u4E8C\u8F6E\u6539\u540E\u590D\u5BA1\uFF08\u76EE\u6807\u671F\u520A\uFF1A${venueLine}\uFF09\uFF1A\u5148\u6838\u9A8C\u4E0A\u4E00\u8F6E\u91C7\u7EB3\u6539\u7A3F\u9879\u662F\u5426\u5DF2\u59A5\u5584\u843D\u5730\uFF0C\u4E25\u7981\u5BF9\u5DF2\u9501\u5B9A\u4E3A\u201C\u4EC5 Rebuttal / \u5FFD\u7565\u201D\u7684\u8FB9\u754C\u95EE\u9898\u7FFB\u65E7\u8D26\uFF0C\u82E5\u6838\u5FC3\u786C\u4F24\u5DF2\u6E05\u96F6\u53EF\u53D1\u5E03 0 \u6761 Major\uFF08\u4E25\u7981\u4E3A\u51D1\u6570\u5F3A\u884C\u6311\u523A\uFF09\uFF0C\u6700\u540E\u8C03\u7528 arena_publish_review \u66F4\u65B0\u770B\u677F\u3002`;
+          prompt = `\u8BF7\u91CD\u8BFB\u78C1\u76D8\u6700\u65B0\u4FEE\u6539\u540E\u7684 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6267\u884C Paper Arena \u4E8C\u8F6E\u6539\u540E\u590D\u5BA1\uFF08\u76EE\u6807\u671F\u520A\uFF1A${venueLine}\uFF0C\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u53E3\u543B\uFF09\uFF1A\u5148\u6838\u9A8C\u4E0A\u4E00\u8F6E\u91C7\u7EB3\u6539\u7A3F\u9879\u662F\u5426\u5DF2\u59A5\u5584\u843D\u5730\uFF0C\u4E25\u7981\u5BF9\u5DF2\u786E\u8BA4\u201C\u4FDD\u6301\u539F\u6587 / \u5FFD\u7565\u201D\u7684\u8FB9\u754C\u95EE\u9898\u7FFB\u65E7\u8D26\uFF0C\u82E5\u6838\u5FC3\u786C\u4F24\u5DF2\u6E05\u96F6\u53EF\u53D1\u5E03 0 \u6761\u5FC5\u6539\u9879\uFF08\u4E25\u7981\u4E3A\u51D1\u6570\u5F3A\u884C\u6311\u523A\uFF09\uFF0C\u6700\u540E\u8C03\u7528 arena_publish_review \u66F4\u65B0\u770B\u677F\u3002`;
           contextLabel = "\u4E8C\u8F6E\u6539\u540E\u590D\u5BA1\u8BB0\u5FC6";
           contextBody = [
             `\u76EE\u6807\u671F\u520A\u900F\u955C\uFF1A${venueLine}`,
+            `\u53E3\u543B\u8981\u6C42\uFF1A\u9762\u5411\u4F5C\u8005\u672C\u4EBA\u6309\u300C\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u300D\u53E3\u543B\u64B0\u5199\u8BCA\u65AD\u4E0E\u5907\u5FD8\u8BF4\u660E\uFF0C\u4E25\u7981\u4F7F\u7528\u56DE\u590D\u5BA1\u7A3F\u4EBA\u5957\u8BDD\uFF08\u5982\u201C\u611F\u8C22\u5BA1\u7A3F\u4EBA\u201D\uFF09\u3002`,
             `\u5F53\u524D\u624B\u7A3F\u51C0\u6563\u6587\u5B57\u6570\uFF1A\u7EA6 ${session.manuscriptTotalWords} \u8BCD`,
             `\u6838\u5FC3\u7ACB\u610F\u951A\u70B9\uFF1A${session.coreThesis?.claim || "\uFF08\u8BF7\u7ED3\u5408\u6700\u65B0\u624B\u7A3F\u6838\u9A8C\uFF09"}`,
-            "--- \u4E0A\u4E00\u8F6E\u62CD\u677F\u8BB0\u5FC6\uFF08\u4E8C\u5BA1\u4E25\u683C\u9075\u5B88\uFF09 ---",
+            "--- \u4E0A\u4E00\u8F6E\u786E\u8BA4\u8BB0\u5FC6\uFF08\u4E8C\u5BA1\u4E25\u683C\u9075\u5B88\uFF09 ---",
             accepted.length > 0 ? `1. \u5DF2\u91C7\u7EB3\u6539\u7A3F\u5F85\u6838\u9A8C (${accepted.length} \u5904)\uFF1A
 ${accepted.map((c) => `   - [${c.bucket.toUpperCase()}] ${c.title} (${c.location?.relPath || "\u6B63\u6587"}:L${c.location?.startLine || "-"})`).join("\n")}` : "1. \u5DF2\u91C7\u7EB3\u6539\u7A3F\u5F85\u6838\u9A8C\uFF1A\u65E0",
             lockedOut.length > 0 ? `2. \u5DF2\u9501\u5B9A\u514D\u6539\u8FB9\u754C\u9879 (${lockedOut.length} \u5904\uFF0C\u4E25\u7981\u7FFB\u65E7\u8D26\u91CD\u590D\u8981\u6C42\u6539\u6B63\u6587)\uFF1A
-${lockedOut.map((c) => `   - [${c.decision}] ${c.title}`).join("\n")}` : "2. \u5DF2\u9501\u5B9A\u514D\u6539\u8FB9\u754C\u9879\uFF1A\u65E0",
-            appendixTodo.length > 0 ? `3. \u5DF2\u5206\u6D41\u81F3\u9644\u5F55/\u5F85\u8865 (${appendixTodo.length} \u5904)\uFF1A
+${lockedOut.map((c) => `   - [${c.decision === "ignore" ? "\u5DF2\u5FFD\u7565" : "\u4FDD\u6301\u539F\u6587"}] ${c.title}`).join("\n")}` : "2. \u5DF2\u9501\u5B9A\u514D\u6539\u8FB9\u754C\u9879\uFF1A\u65E0",
+            appendixTodo.length > 0 ? `3. \u5DF2\u5206\u6D41\u81F3\u8865\u5B9E\u9A8C/\u653E\u9644\u5F55 (${appendixTodo.length} \u5904)\uFF1A
 ${appendixTodo.map((c) => `   - ${c.title}`).join("\n")}` : "",
-            "\u6CE8\u610F\uFF1A\u4E25\u7981\u4E3A\u51D1\u6EE1 3+3 \u5F3A\u884C\u79FB\u52A8\u7403\u95E8\u6311\u523A\uFF1B\u82E5\u6838\u5FC3\u786C\u4F24\u5DF2\u89E3\u51B3\uFF0C\u8BF7\u76F4\u63A5\u63D0\u4EA4 majorItems: [] \u5BA3\u5E03\u8FBE\u5230\u6295\u7A3F/\u8FD4\u4FEE\u5C31\u7EEA\u72B6\u6001\u3002"
+            "\u6CE8\u610F\uFF1A\u4E25\u7981\u4E3A\u51D1\u6EE1 3+3 \u5F3A\u884C\u79FB\u52A8\u7403\u95E8\u6311\u523A\uFF1B\u82E5\u6838\u5FC3\u786C\u4F24\u5DF2\u89E3\u51B3\uFF0C\u8BF7\u76F4\u63A5\u63D0\u4EA4 majorItems: [] \u5BA3\u5E03\u8FBE\u5230\u6295\u7A3F\u5C31\u7EEA\u72B6\u6001\u3002"
           ].filter(Boolean).join("\n");
         } else {
-          prompt = session.mode === "reading" ? `\u8BF7\u7528 Paper Arena \u7684\u300C\u5916\u520A\u7CBE\u8BFB\u300D\u6A21\u5F0F\u62C6\u89E3 \`${session.manuscriptPath || "\u5F53\u524D\u8BBA\u6587"}\`\uFF0C\u6309 ${venue.shortLabel} \u6807\u51C6\u63D0\u70BC\u6700\u591A 3 \u4E2A\u5173\u952E\u6D1E\u5BDF/\u9690\u85CF\u5047\u8BBE\u4E0E 3 \u4E2A\u7EC4\u4F1A\u63D0\u95EE\u5F39\u836F\u5E76\u8C03\u7528 arena_publish_review\u3002` : hasRealReview ? `\u8BF7\u5C06\u6211\u7C98\u8D34\u7684\u771F\u5B9E\u5BA1\u7A3F\u4EBA\u610F\u89C1/Deep Review \u62A5\u544A\u5438\u7EB3\u8FDB Paper Arena\uFF0C\u9488\u5BF9 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6309 ${venueLine} \u6807\u51C6\u6536\u655B\u88C1\u526A\uFF08Major\u22643, Polish\u22643\uFF09\u5E76\u8C03\u7528 arena_publish_review\u3002` : `\u8BF7\u5BF9 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6267\u884C Paper Arena \u9632\u81A8\u80C0\u5BA1\u7A3F\uFF08\u76EE\u6807\u671F\u520A\uFF1A${venueLine}\uFF09\uFF0C\u5148\u8C03\u7528 arena_lock_context \u9501\u5B9A 1 \u53E5\u8BDD\u6838\u5FC3\u7ACB\u610F\uFF0C\u518D\u505A AC \u5408\u5E76\u88C1\u526A\uFF08Major\u22643, Polish\u22643\uFF09\u5E76\u8C03\u7528 arena_publish_review\u3002`;
-          contextLabel = hasRealReview ? "\u771F\u5B9E\u5BA1\u7A3F\u610F\u89C1\u4E0E\u4E0A\u4E0B\u6587" : "Paper Arena \u5BA1\u7A3F\u7EA6\u675F";
+          prompt = session.mode === "reading" ? `\u8BF7\u7528 Paper Arena \u7684\u300C\u5916\u520A\u7CBE\u8BFB\u300D\u6A21\u5F0F\u62C6\u89E3 \`${session.manuscriptPath || "\u5F53\u524D\u8BBA\u6587"}\`\uFF0C\u6309 ${venue.shortLabel} \u6807\u51C6\u63D0\u70BC\u6700\u591A 3 \u4E2A\u5173\u952E\u6D1E\u5BDF/\u9690\u85CF\u5047\u8BBE\u4E0E 3 \u4E2A\u7EC4\u4F1A\u63D0\u95EE\u5F39\u836F\u5E76\u8C03\u7528 arena_publish_review\u3002` : hasRealReview ? `\u8BF7\u5C06\u6211\u7C98\u8D34\u7684\u771F\u5B9E\u5BA1\u7A3F\u4EBA\u610F\u89C1/Deep Review \u62A5\u544A\u5438\u7EB3\u8FDB Paper Arena\uFF0C\u9488\u5BF9 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6309 ${venueLine} \u6807\u51C6\u6536\u655B\u88C1\u526A\uFF08Major\u22643, Polish\u22643\uFF09\u5E76\u8C03\u7528 arena_publish_review\u3002` : `\u8BF7\u5BF9 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u6267\u884C Paper Arena \u6295\u7A3F\u524D\u9632\u81A8\u80C0\u81EA\u67E5\uFF08\u76EE\u6807\u671F\u520A\uFF1A${venueLine}\uFF09\uFF0C\u5148\u8C03\u7528 arena_lock_context \u9501\u5B9A 1 \u53E5\u8BDD\u6838\u5FC3\u7ACB\u610F\uFF0C\u518D\u4EE5\u9762\u5411\u4F5C\u8005\u7684\u81EA\u67E5\u4FEE\u6539\u53E3\u543B\u63D0\u70BC\u6700\u591A 3 \u6761\u5FC5\u6539\u9879\u4E0E 3 \u6761\u4F18\u5316\u9879\u5E76\u8C03\u7528 arena_publish_review\u3002`;
+          contextLabel = hasRealReview ? "\u771F\u5B9E\u5BA1\u7A3F\u610F\u89C1\u4E0E\u4E0A\u4E0B\u6587" : "Paper Arena \u81EA\u67E5\u7EA6\u675F";
           contextBody = [
             `\u76EE\u6807\u671F\u520A\u900F\u955C\uFF1A${venueLine}`,
             `\u7EA2\u7EBF\u8981\u6C42\uFF1A${venue.redlines.join("\uFF1B")}`,
             `\u6838\u5FC3\u7ACB\u610F\u951A\u70B9\uFF1A${session.coreThesis?.claim || "\uFF08\u8BF7\u6839\u636E\u6458\u8981\u4E0E\u5F15\u8A00\u81EA\u52A8\u63D0\u70BC\u5E76\u9501\u5B9A\uFF09"}`,
-            `\u4E25\u7981\u5411 Abstract / Intro \u5F00\u573A / Conclusion \u63D2\u5165\u514D\u8D23\u58F0\u660E\u8865\u4E01\uFF1B\u4F18\u5148\u7B49\u91CF\u66FF\u6362\uFF08\u0394\u22480\uFF09\u6216\u4EC5\u5728 Rebuttal \u56DE\u590D\u3002`,
+            hasRealReview ? `\u4E25\u7981\u5411 Abstract / Intro \u5F00\u573A / Conclusion \u63D2\u5165\u514D\u8D23\u58F0\u660E\u8865\u4E01\uFF1B\u4F18\u5148\u7B49\u91CF\u66FF\u6362\uFF08\u0394\u22480\uFF09\u6216\u4EC5\u5728 Rebuttal \u56DE\u590D\u3002` : `\u53E3\u543B\u8981\u6C42\uFF1A\u9762\u5411\u4F5C\u8005\u672C\u4EBA\u6309\u300C\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u300D\u53E3\u543B\u64B0\u5199 summary\u3001critique\uFF08\u76F4\u63A5\u8BF4\u95EE\u9898\u548C\u6539\u6CD5\uFF09\uFF0CrebuttalDraft \u586B\u5199\u300C\u82E5\u4FDD\u7559\u539F\u6587\u65F6\u7684\u7406\u7531\u6216\u5907\u5FD8\u8BF4\u660E\u300D\uFF0C\u4E25\u7981\u4F7F\u7528\u201CThank you for the reviewer's comment / \u611F\u8C22\u5BA1\u7A3F\u4EBA\u201D\u7B49\u56DE\u590D\u5BA1\u7A3F\u4EBA\u6A21\u677F\uFF1B\u4E25\u7981\u5411 Abstract / Intro \u5F00\u573A / Conclusion \u63D2\u5165\u514D\u8D23\u58F0\u660E\u8865\u4E01\u3002`,
             hasRealReview ? `
 --- \u7528\u6237\u7C98\u8D34\u7684\u539F\u59CB\u5BA1\u7A3F\u610F\u89C1 ---
 ${session.reviewerInput.slice(0, 12e3)}` : ""
           ].filter(Boolean).join("\n");
         }
       } else if (args.action === "apply_diff") {
-        prompt = "\u8BF7\u6309 Paper Arena \u5DF2\u62CD\u677F\u7684\u6700\u5C0F\u4FEE\u6539\u65B9\u6848\uFF0C\u4F7F\u7528 edit_file \u751F\u6210\u539F\u751F\u7EA2\u7EFF Diff \u4F9B\u6211\u9010\u5904\u786E\u8BA4\u3002";
-        contextLabel = `Paper Arena \u6700\u5C0F\u6539\u52A8 (${balance.editBodyCount} \u5904)`;
+        prompt = "\u8BF7\u6309 Paper Arena \u5DF2\u786E\u8BA4\u7684\u6700\u5C0F\u4FEE\u6539\u65B9\u6848\uFF0C\u4F7F\u7528 edit_file \u751F\u6210\u539F\u751F\u7EA2\u7EFF Diff \u4F9B\u6211\u9010\u5904\u786E\u8BA4\u3002";
+        contextLabel = `Paper Arena \u5E94\u7528\u6B63\u6587\u4FEE\u6539 (${balance.editBodyCount} \u5904)`;
         contextBody = buildEditInstructionPayload(session, venue);
       } else if (args.action === "export_rebuttal") {
+        const isRebuttal2 = isRebuttalSession(session);
         markdown = session.mode === "reading" ? buildReadingOutlineMarkdown(session, venue) : buildRebuttalMarkdown(session, venue, balance);
-        prompt = session.mode === "reading" ? "\u8BF7\u5C06 Paper Arena \u5BFC\u51FA\u7684\u300A\u5916\u520A\u6279\u5224\u6027\u7CBE\u8BFB\u4E0E\u7EC4\u4F1A\u5927\u7EB2\u300B\u6574\u7406\u4E3A\u53EF\u6279\u6CE8 Artifact\uFF08\u5982\u9700 PPT \u53EF\u8054\u52A8 office-academic-skill / ppt-master\uFF09\u3002" : "\u8BF7\u5C06 Paper Arena \u5BFC\u51FA\u7684\u300APoint-by-Point Rebuttal \u5BF9\u7167\u77E9\u9635\u300B\u751F\u6210\u4E3A\u53EF\u6279\u6CE8 Artifact\u3002";
-        contextLabel = session.mode === "reading" ? "\u5916\u520A\u7CBE\u8BFB\u5927\u7EB2" : "Rebuttal \u5BF9\u7167\u77E9\u9635";
+        prompt = session.mode === "reading" ? "\u8BF7\u5C06 Paper Arena \u5BFC\u51FA\u7684\u300A\u5916\u520A\u6279\u5224\u6027\u7CBE\u8BFB\u4E0E\u7EC4\u4F1A\u5927\u7EB2\u300B\u6574\u7406\u4E3A\u53EF\u6279\u6CE8 Artifact\uFF08\u5982\u9700 PPT \u53EF\u8054\u52A8 office-academic-skill / ppt-master\uFF09\u3002" : isRebuttal2 ? "\u8BF7\u5C06 Paper Arena \u5BFC\u51FA\u7684\u300APoint-by-Point Rebuttal \u5BF9\u7167\u77E9\u9635\u300B\u751F\u6210\u4E3A\u53EF\u6279\u6CE8 Artifact\u3002" : "\u8BF7\u5C06 Paper Arena \u5BFC\u51FA\u7684\u300A\u8BBA\u6587\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u6E05\u5355\u300B\u751F\u6210\u4E3A\u53EF\u6279\u6CE8 Artifact\u3002";
+        contextLabel = session.mode === "reading" ? "\u5916\u520A\u7CBE\u8BFB\u5927\u7EB2" : isRebuttal2 ? "Rebuttal \u5BF9\u7167\u77E9\u9635" : "\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u6E05\u5355";
         contextBody = markdown;
       } else if (args.action === "check_citations") {
         prompt = `\u8BF7\u4F7F\u7528 citation-checker / Citations Viewer \u987A\u5E26\u6838\u67E5 \`${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\` \u7684\u5F15\u6587 DOI \u771F\u4F2A\u4E0E\u652F\u6491\u5EA6\u3002`;
@@ -23845,10 +24085,14 @@ ${session.reviewerInput.slice(0, 12e3)}` : ""
       }
       const anchorNote = session.manuscriptPath ? `\u8BF7\u9488\u5BF9\u624B\u7A3F \`${session.manuscriptPath}\` \u6267\u884C\uFF0C\u5E76\u5728\u8C03\u7528 arena_open / arena_lock_context / arena_publish_review / arena_export_artifact \u65F6\u4F20\u5165 conversationId="${convId}"\u3002` : "";
       const standalonePrompt = [prompt, anchorNote, contextBody].filter(Boolean).join("\n\n");
+      const isRebuttal = isRebuttalSession(session);
+      const targetVenueLabel = args.customVenueName?.trim() || venue.shortLabel;
+      const quickPrompt = args.action === "review_now" ? session.mode === "reading" ? `\u8BF7\u7528 Paper Arena \u5BF9 ${session.manuscriptPath || "\u5F53\u524D\u8BBA\u6587"} \u6309 ${targetVenueLabel} \u6807\u51C6\u505A\u5916\u520A\u7CBE\u8BFB\u5E76\u540C\u6B65\u5230\u53F3\u4FA7\u9762\u677F\u3002` : isRebuttal ? `\u8BF7\u7528 Paper Arena \u5BF9 ${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"} \u6309 ${targetVenueLabel} \u6807\u51C6\u6536\u655B\u6211\u6682\u5B58\u7684\u5BA1\u7A3F\u610F\u89C1\u5E76\u540C\u6B65\u5230\u53F3\u4FA7\u9762\u677F\u3002` : `\u8BF7\u7528 Paper Arena \u5BF9 ${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"} \u6309 ${targetVenueLabel} \u6807\u51C6\u6267\u884C\u6295\u7A3F\u524D\u9632\u81A8\u80C0\u81EA\u67E5\u4FEE\u6539\uFF08\u6211\u5728\u53F3\u4FA7\u9762\u677F\u9009\u597D\u7684\u914D\u7F6E\u5DF2\u6682\u5B58\uFF0C\u5B8C\u6210\u540E\u8BF7\u540C\u6B65\u5C55\u793A\u5728\u53F3\u4FA7\u9762\u677F\uFF09\u3002` : args.action === "apply_diff" ? `\u8BF7\u6309\u6211\u5728 Paper Arena \u786E\u8BA4\u7684\u4FEE\u6539\u65B9\u6848\uFF0C\u4F7F\u7528 edit_file \u5C40\u90E8\u4FEE\u6539 ${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"}\u3002` : args.action === "export_rebuttal" ? `\u8BF7\u8C03\u7528 arena_export_artifact \u5BFC\u51FA\u5F53\u524D Paper Arena \u7684${session.mode === "reading" ? "\u7EC4\u4F1A\u7CBE\u8BFB\u5927\u7EB2" : isRebuttal ? "Rebuttal \u5BF9\u7167\u77E9\u9635" : "\u6295\u7A3F\u524D\u81EA\u67E5\u4FEE\u6539\u6E05\u5355"}\u3002` : `\u8BF7\u4F7F\u7528 citation-checker \u6838\u67E5 ${session.manuscriptPath || "\u5F53\u524D\u624B\u7A3F"} \u7684\u5F15\u6587\u771F\u4F2A\u3002`;
       return {
         content: [{ type: "text", text: "ok" }],
         structuredContent: {
           prompt,
+          quickPrompt,
           standalonePrompt,
           contextLabel,
           contextBody,
@@ -23889,7 +24133,7 @@ ${session.reviewerInput.slice(0, 12e3)}` : ""
       const venue = getVenueById(dataDir, session.venueId);
       const balance = computeBalanceMeter(session, venue);
       const markdown = session.mode === "reading" ? buildReadingOutlineMarkdown(session, venue) : buildRebuttalMarkdown(session, venue, balance);
-      const suffix = session.mode === "reading" ? "_reading_outline.md" : "_rebuttal_matrix.md";
+      const suffix = session.mode === "reading" ? "_reading_outline.md" : isRebuttalSession(session) ? "_rebuttal_matrix.md" : "_revision_checklist.md";
       const stem = session.manuscriptPath ? (0, import_node_path4.basename)(session.manuscriptPath, (0, import_node_path4.extname)(session.manuscriptPath)).replace(/[^\w\u4e00-\u9fa5.-]/g, "_") : `paper_arena_${sanitizeSessionId(convId)}`;
       let writtenPath = "";
       if (session.manuscriptPath && (0, import_node_fs4.existsSync)((0, import_node_path4.dirname)(session.manuscriptPath))) {

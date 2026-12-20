@@ -139,6 +139,7 @@ export function createEmptySession(convId) {
     manuscriptTotalWords: 0,
     preflight: null,
     sections: [],
+    texMacros: {},
     coreThesis: {
       claim: '',
       primaryMetric: '',
@@ -171,7 +172,7 @@ export function computeBalanceMeter(session, venue) {
 
   for (const card of activeCards) {
     const decision = card.decision || 'rebuttal_only';
-    if (card.userTouched || decision) decided++;
+    if (card.userTouched) decided++;
     if (card.guardrails?.defensivePatchWarning || card.guardrails?.topHeavyWarning || card.guardrails?.swapRequiredWarning) {
       warningCount++;
     }
@@ -217,14 +218,27 @@ export function computeBalanceMeter(session, venue) {
   };
 }
 
-function decisionShortLabel(decision) {
+function decisionShortLabel(decision, isRebuttalMode = false) {
+  if (isRebuttalMode) {
+    switch (decision) {
+      case 'edit_body':
+        return '1-改正文';
+      case 'rebuttal_only':
+        return '2-仅回复审稿人';
+      case 'appendix_todo':
+        return '3-放附录/补实验';
+      case 'ignore':
+      default:
+        return '4-忽略';
+    }
+  }
   switch (decision) {
     case 'edit_body':
-      return '1-等量改稿';
+      return '1-修改正文';
     case 'rebuttal_only':
-      return '2-仅Rebuttal';
+      return '2-保持原文';
     case 'appendix_todo':
-      return '3-附录/局限';
+      return '3-补实验/放附录';
     case 'ignore':
     default:
       return '4-忽略';
@@ -234,14 +248,23 @@ function decisionShortLabel(decision) {
 export function buildLiveContextSummary(session, venue, balance) {
   const cards = [...(session.majorItems || []), ...(session.polishItems || [])];
   if (cards.length === 0) return '';
+  const isRebuttalMode = session.mode === 'manuscript' && Boolean(session.reviewerInput?.trim());
+  const isReading = session.mode === 'reading';
+  const header = isReading
+    ? `[Paper Arena 外刊精读标记 · ${venue.shortLabel}]`
+    : isRebuttalMode
+      ? `[Paper Arena 已拍板审稿结论 · ${venue.shortLabel}]`
+      : `[Paper Arena 自查修改结论 · ${venue.shortLabel}]`;
+  const formatLabel = isRebuttalMode ? '返修格式' : '修改格式';
   const lines = [
-    `[Paper Arena 已拍板审稿结论 · ${venue.shortLabel}]`,
+    header,
     `手稿: ${session.manuscriptPath || '未指定'} | 核心立意: ${session.coreThesis?.claim || '（未锁定）'}`,
-    `返修格式: ${session.revisionStyle === 'elsevier_blue' ? 'Elsevier 标蓝 (\\textcolor{blue}{...})' : '纯净正文'} | 净字数: ${balance.netDeltaWords >= 0 ? '+' : ''}${balance.netDeltaWords} / ${balance.maxNetWords} 词 (${balance.label})`,
+    `${formatLabel}: ${session.revisionStyle === 'elsevier_blue' ? 'Elsevier 标蓝 (\\textcolor{blue}{...})' : '纯净正文'} | 净字数: ${balance.netDeltaWords >= 0 ? '+' : ''}${balance.netDeltaWords} / ${balance.maxNetWords} 词 (${balance.label})`,
     ...cards.map((c, idx) => {
       const pos = c.location?.found ? `${c.location.relPath}:L${c.location.startLine}` : '未定位';
       const trimNote = c.decision === 'edit_body' && c.useTrimCandidate && c.trimCandidate ? `（同步对冲删减 ${c.trimCandidate.relPath}:L${c.trimCandidate.startLine} -${c.trimCandidate.wordsSaved}词）` : '';
-      return `${idx + 1}. [${c.bucket.toUpperCase()}][${decisionShortLabel(c.decision)}] ${c.title} @ ${pos}${trimNote}`;
+      const touchTag = c.userTouched ? '[已确认]' : '[默认建议]';
+      return `${idx + 1}. ${touchTag}[${c.bucket.toUpperCase()}][${decisionShortLabel(c.decision, isRebuttalMode)}] ${c.title} @ ${pos}${trimNote}`;
     }),
   ];
   return lines.join('\n');
@@ -291,6 +314,7 @@ export class ArenaStateStore {
       conversationId: dstId,
       coreThesis: { ...(src.coreThesis || { claim: '', primaryMetric: '', nonGoals: '' }) },
       sections: Array.isArray(src.sections) ? [...src.sections] : [],
+      texMacros: src.texMacros && typeof src.texMacros === 'object' ? { ...src.texMacros } : {},
       majorItems: Array.isArray(src.majorItems) ? src.majorItems.map((c) => ({ ...c })) : [],
       polishItems: Array.isArray(src.polishItems) ? src.polishItems.map((c) => ({ ...c })) : [],
       nitpicks: Array.isArray(src.nitpicks) ? src.nitpicks.map((n) => ({ ...n })) : [],
@@ -299,6 +323,55 @@ export class ArenaStateStore {
     };
     this.saveSession(cloned);
     return this.getSnapshot(dstId);
+  }
+
+  /**
+   * 扫描 sessionsDir 中晚于 sinceIsoOrMs 更新的活跃 UUID 会话（用于空白新对话面板自动跟进）。
+   */
+  findRecentActiveSession(sinceIsoOrMs, preferredManuscriptPath = '') {
+    const sinceMs =
+      typeof sinceIsoOrMs === 'number'
+        ? sinceIsoOrMs
+        : Date.parse(String(sinceIsoOrMs || ''));
+    if (!Number.isFinite(sinceMs) || sinceMs <= 0) return null;
+    if (!existsSync(this.sessionsDir)) return null;
+
+    const preferred = String(preferredManuscriptPath || '').trim();
+    const matches = [];
+    try {
+      const files = readdirSync(this.sessionsDir);
+      for (const file of files) {
+        if (!file.endsWith('.json')) continue;
+        const id = file.slice(0, -5);
+        if (!isUuidConversationId(id)) continue;
+        const fullPath = join(this.sessionsDir, file);
+        let parsed;
+        try {
+          parsed = JSON.parse(readFileSync(fullPath, 'utf-8'));
+        } catch {
+          continue;
+        }
+        const updatedMs = Date.parse(String(parsed?.updatedAt || ''));
+        if (!Number.isFinite(updatedMs) || updatedMs <= sinceMs) continue;
+        const cardCount =
+          (Array.isArray(parsed?.majorItems) ? parsed.majorItems.length : 0) +
+          (Array.isArray(parsed?.polishItems) ? parsed.polishItems.length : 0);
+        const hasManuscript = Boolean(String(parsed?.manuscriptPath || '').trim());
+        const hasSummary = Boolean(String(parsed?.summary || '').trim());
+        if (!hasManuscript && cardCount === 0 && !hasSummary) continue;
+        const sameManuscript = Boolean(preferred && parsed?.manuscriptPath === preferred);
+        matches.push({ id, updatedMs, sameManuscript, cardCount });
+      }
+    } catch {
+      return null;
+    }
+    if (matches.length === 0) return null;
+    matches.sort((a, b) => {
+      if (a.sameManuscript !== b.sameManuscript) return a.sameManuscript ? -1 : 1;
+      if ((a.cardCount > 0) !== (b.cardCount > 0)) return a.cardCount > 0 ? -1 : 1;
+      return b.updatedMs - a.updatedMs;
+    });
+    return matches[0].id;
   }
 
   getSnapshot(convId) {

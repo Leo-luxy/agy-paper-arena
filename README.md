@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/Antigravity-2.0%2B-0f766e.svg" alt="Antigravity 2.0+" />
   <img src="https://img.shields.io/badge/MCP%20App-Zero%20Runtime%20Deps-1d4ed8.svg" alt="MCP App Zero Runtime Deps" />
   <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-64748b.svg" alt="Cross Platform" />
+  <a href="https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=github"><img src="https://img.shields.io/badge/Agensi-Cross--Agent%20SKILL.md-7c3aed.svg" alt="Agensi Cross-Agent SKILL.md" /></a>
 </p>
 
 <p>
@@ -16,6 +17,8 @@
 </div>
 
 **Paper Arena** is a native **Google Antigravity 2.0 MCP App** (`@modelcontextprotocol/ext-apps`) that turns your agent into a disciplined, venue-aware **"Reviewer #2" & Area Chair**. Instead of dumping 15+ verbose, generic critiques that bloat your manuscript, Paper Arena enforces hard anti-bloat guardrails (`Major ≤ 3`, `Polish ≤ 3`), exact multi-file `.tex` quote anchoring, and a live 4-way triage board (`Edit Body` / `Rebuttal Only` / `Appendix` / `Ignore`) synchronized directly back into your agent's context.
+
+> **Using Claude Code, Cursor, Codex CLI, Copilot, or Gemini CLI?** Get the standalone cross-agent `SKILL.md` edition (**Academic Paper Arena: Anti-Bloat Peer Review & Rebuttal**) on Agensi: **[Install Skill](https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=github)** · **[All Skills (agensi.io/r/LEOLU)](https://www.agensi.io/r/LEOLU?to=/creators/leo-lu&utm_source=github)**
 
 ---
 

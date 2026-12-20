@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/Antigravity-2.0%2B-0f766e.svg" alt="Antigravity 2.0+" />
   <img src="https://img.shields.io/badge/MCP%20App-零运行时依赖-1d4ed8.svg" alt="MCP App 零运行时依赖" />
   <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-64748b.svg" alt="Cross Platform" />
+  <a href="https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=github"><img src="https://img.shields.io/badge/Agensi-跨%20Agent%20通用%20SKILL.md-7c3aed.svg" alt="Agensi 跨 Agent 通用 SKILL.md" /></a>
 </p>
 
 <p>
@@ -16,6 +17,8 @@
 </div>
 
 Antigravity 2.0 原生 **MCP App** 插件：科研论文 **“审稿人 #2 攻防台”**。内置面向开源社区的 **`L0 → L1 → L2 → L3` 四层分级审稿规则体系**（覆盖 5 大学科范式、8 大主流期刊/会议透镜），深度特化 **ESWA 等 Elsevier 系期刊**与 **LaTeX (`.tex`) 多文件工程**，内置五重防膨胀护栏与三重实时上下文闭环。
+
+> **使用 Claude Code、Cursor、Codex CLI、Copilot 或 Gemini CLI？** 可在 Agensi 获取跨 20+ 智能体通用的独立 `SKILL.md` 版本（**Academic Paper Arena: Anti-Bloat Peer Review & Rebuttal**）：**[直达该技能](https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=github)** · **[全部技能商店 (agensi.io/r/LEOLU)](https://www.agensi.io/r/LEOLU?to=/creators/leo-lu&utm_source=github)**
 
 ---
 
